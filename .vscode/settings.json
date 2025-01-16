@@ -1,0 +1,6 @@
+{
+    "FSharp.suggestGitignore": false,
+    "files.associations": {
+        "random": "cpp"
+    }
+}
