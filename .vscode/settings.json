@@ -1,6 +1,9 @@
 {
     "FSharp.suggestGitignore": false,
     "files.associations": {
-        "random": "cpp"
+        "random": "cpp",
+        "bitset": "cpp",
+        "string_view": "cpp",
+        "regex": "cpp"
     }
 }

@@ -25,6 +25,8 @@ private:
 public:
   void init() override;
   void update() override;
+
+  u32_t getLapTime();
 };
 
 #endif

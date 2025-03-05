@@ -37,7 +37,7 @@ void InputHandler::registerCallback(InputEventCallback callback)
 bool InputHandler::isButtonPressed(uint8_t buttonId)
 {
     readButtons();
-    Serial.println(buttons.size());
+    //Serial.println(buttons.size());
 
     if (buttonId < buttons.size())
     { // Check if buttonId is valid
@@ -50,7 +50,7 @@ ButtonStateType InputHandler::getButtonState(uint8_t buttonId)
 {
 
     readButtons();
-    Serial.println(buttons.size());
+    //Serial.println(buttons.size());
 
     if (buttonId < buttons.size())
     { // Check if buttonId is valid

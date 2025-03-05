@@ -82,6 +82,7 @@ void MenuApp::drawMenu()
 
     for (u8_t i = 0; i < sizeof(parts) / sizeof(parts[0]); i++)
     {
+        //TODO write support for multiple screens
 
         // Check if left or right
         if (i % 2 == 0)

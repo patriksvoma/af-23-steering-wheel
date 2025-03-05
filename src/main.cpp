@@ -2,6 +2,7 @@
 #include "InputHandler/InputHandler.h"
 #include "Display/Display.h"
 #include "AppManager/AppManager.h"
+#include "SerialLinkDriver/SerialLinkDriver.h"
 #include <TFT_eSPI.h>
 
 #include "RTOS/RTOS.h"
@@ -24,6 +25,7 @@
 LEDController ledController;
 InputHandler inputHandler;
 Display display;
+SerialLinkDriver serialLinkDriver;
 
 AppManager appManager;
 
@@ -39,11 +41,14 @@ void setup()
 
   ledController.init();
   inputHandler.init();
+  serialLinkDriver.init();
   display.init();
   
   // display.Displaycalibrate();
   appManager.setApp(&menuApp);
-    ledController.setLedsByCount(5);
+
+  serialLinkDriver.getBatteryData();
+
 
 }
 
@@ -56,6 +61,7 @@ void loop()
    
     display.update();
     appManager.update();
+    serialLinkDriver.update();
     lastUpdateTime = currentTime;
    // Serial.println(inputHandler.getEncoderPosition());
     

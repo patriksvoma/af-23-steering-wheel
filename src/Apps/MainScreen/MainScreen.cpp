@@ -2,21 +2,32 @@
 
 #include "./Display/Display.h"
 #include "./InputHandler/InputHandler.h"
+#include "./LEDController/LEDController.h"
+
 #include "./AppManager/AppManager.h"
 #include "./Apps/MenuApp/MenuApp.h"
 
 #include <iostream>
 #include <iomanip>
 
+#include "./SerialLinkDriver/SerialLinkDriver.h"
+
+
+extern SerialLinkDriver serialLinkDriver;
 extern Display display;
 extern InputHandler inputHandler;
 extern AppManager appManager;
+extern LEDController ledController;
+
+extern TimerApp timerApp;
+
 
 extern MenuApp menuApp;
 
 String formatTime(uint64_t milliseconds);
 void MainApp::init()
 {
+    serialLinkDriver.getDashboardData();
 }
 
 void MainApp::update()
@@ -27,7 +38,10 @@ void MainApp::update()
         appManager.setApp(&menuApp);
     }
 
-    drawScreen(374560, "M3", 0, 14500, 21, 32, 84);
+    
+    drawScreen(timerApp.getLapTime(), "M3", 0, serialLinkDriver.dashboardInfo.rpm, 21, 32, 84);
+    ledController.setLedsByCount(15*(40)/50);
+
 }
 
 void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t speed_kmph, u16_t b_tempeture, u16_t b_percentage)

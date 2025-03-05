@@ -14,14 +14,13 @@ String formatTime(u32_t milliseconds);
 
 void TimerApp::init()
 {
-    Serial.println("Innit");
+    
 }
 
 void TimerApp::update()
 {
 
-    Serial.println("update");
-
+    
     if ((display.isRegionTouched({0, 0, 60, 40}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(LEFT_WHITE_BUTTON) == BUTTON_PRESSED)
     {
 
@@ -89,6 +88,17 @@ void TimerApp::update()
     }
 
     drawScreen();
+}
+
+u32_t TimerApp::getLapTime(){
+   
+
+    if (startTime != 0)
+    {
+       
+       return( millis() - this->lapStartTime);
+    }
+    return 0;
 }
 
 void TimerApp::drawScreen()

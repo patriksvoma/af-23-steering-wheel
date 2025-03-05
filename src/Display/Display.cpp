@@ -54,10 +54,10 @@ void Display::update()
     switch (state)
     {
     case PRESSED:
-        Serial.println("PRESSED");
+       // Serial.println("PRESSED");
         break;
     case HOLDING:
-        Serial.println("HOLDING");
+        //Serial.println("HOLDING");
         break;
     case UNPRESSED:
        // Serial.println("UNPRESSED");

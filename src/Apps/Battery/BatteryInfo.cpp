@@ -4,15 +4,18 @@
 #include "./InputHandler/InputHandler.h"
 #include "./AppManager/AppManager.h"
 #include "./Apps/MenuApp/MenuApp.h"
+#include "./SerialLinkDriver/SerialLinkDriver.h"
 
 extern Display display;
 extern InputHandler inputHandler;
 extern AppManager appManager;
+extern SerialLinkDriver serialLinkDriver;
 
 extern MenuApp menuApp;
 
 void BatteryInfo::init()
 {
+    serialLinkDriver.getBatteryData();
 }
 
 void BatteryInfo::update()
@@ -42,7 +45,7 @@ void BatteryInfo::drawScreen()
     display.sprite.drawRect(8, 8, 148, 110, 0x667c);
     for (uint8_t i = 0; i < 4; i++)
     {
-        display.drawBattery(13 + 39 * i, 14, batteryIndex + 1, 80, 3.2f, 30);
+        display.drawBattery(13 + 39 * i, 14, batteryIndex + 1, serialLinkDriver.batteryData[batteryIndex][0], serialLinkDriver.batteryData[batteryIndex][1]/10.f, serialLinkDriver.batteryData[batteryIndex][2]);
         batteryIndex++;
     }
 
@@ -50,7 +53,7 @@ void BatteryInfo::drawScreen()
     display.sprite.drawRect(164, 8, 70, 110, 0x667c);
     for (uint8_t i = 0; i < 2; i++)
     {
-        display.drawBattery(169 + 39 * i, 14, batteryIndex + 1, 70, 3.2f, 30);
+        display.drawBattery(169 + 39 * i, 14, batteryIndex + 1,serialLinkDriver.batteryData[batteryIndex][0], serialLinkDriver.batteryData[batteryIndex][1]/10.f, serialLinkDriver.batteryData[batteryIndex][2]);
         batteryIndex++;
     }
 
@@ -58,7 +61,7 @@ void BatteryInfo::drawScreen()
     display.sprite.drawRect(242, 8, 70, 110, 0x667c);
     for (uint8_t i = 0; i < 2; i++)
     {
-        display.drawBattery(247 + 39 * i, 14, batteryIndex + 1, 50, 3.2f, 42);
+        display.drawBattery(247 + 39 * i, 14, batteryIndex + 1, serialLinkDriver.batteryData[batteryIndex][0], serialLinkDriver.batteryData[batteryIndex][1]/10.f, serialLinkDriver.batteryData[batteryIndex][2]);
         batteryIndex++;
     }
 
