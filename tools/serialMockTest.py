@@ -22,11 +22,9 @@ class SerialPacketReader:
         return crc
 
     def read_packet(self):
-        """Read a packet from the serial port."""
         while self.ser.in_waiting > 0:
             byte = self.ser.read(1)
             print(byte)
-            # If buffer is empty, look for start byte
             if not self.buffer and byte[0] != START_BYTE:
                 continue
             
@@ -71,14 +69,9 @@ class SerialPacketReader:
                     'crc': received_crc
                 }
             else:
-                print({'packet_type': packet_type,
-                    'timestamp': timestamp,
-                    'data_length': data_length,
-                    'data': list(data),
-                    'crc': received_crc})
                 print("CRC mismatch, discarding packet.")
                 return None
-        
+    
         return None
 
     def send_ack(self):

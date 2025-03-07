@@ -142,9 +142,7 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
 
 String formatTime(uint64_t milliseconds)
 {
-    // Convert nanoseconds to milliseconds
 
-    // Extract minutes, seconds, and remaining milliseconds
     uint64_t minutes = milliseconds / 60000;
     milliseconds %= 60000;
     uint64_t seconds = milliseconds / 1000;

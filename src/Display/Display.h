@@ -28,6 +28,7 @@ public:
   bool isRegionTouched(region re);
   void Displaycalibrate();
   void drawBattery(u16_t x, u16_t y, u16_t id, u16_t percentage,float voltage, u16_t tempature );
+  void drawBootLogo();
   TouchState getTouchState();
   TFT_eSPI tft = TFT_eSPI();
   TFT_eSprite sprite = TFT_eSprite(&tft);

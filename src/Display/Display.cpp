@@ -1,5 +1,7 @@
 #include "Display.h"
 #include <TFT_eSPI.h>
+#include <images/logo1.h>
+
 
 void Display::init()
 {
@@ -66,6 +68,12 @@ void Display::update()
 
 
 }
+void Display::drawBootLogo()
+    {
+        sprite.fillSprite(TFT_BLACK);
+        sprite.pushImage((320 - LOGO_WIDTH) / 2, (240 - LOGO_HEIGHT) / 2, LOGO_WIDTH, LOGO_HEIGHT, Logo);
+        sprite.pushSprite(0, 0);
+    }
 
 TouchState Display::getTouchState()
 {

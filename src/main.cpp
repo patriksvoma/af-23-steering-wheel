@@ -5,13 +5,17 @@
 #include "SerialLinkDriver/SerialLinkDriver.h"
 #include <TFT_eSPI.h>
 
-#include "RTOS/RTOS.h"
+
 #include "Apps/app.h"
 #include "Apps/MenuApp/MenuApp.h"
 #include "Apps/MainScreen/MainScreen.h"
 #include "Apps/Battery/BatteryInfo.h"
 #include "Apps/Timer/TimerApp.h"
 #include "Apps/BlockGame/BlockGame.h"
+#include "Apps/TempApp/TempApp.h"
+#include "Apps/RideStats/RideStats.h"
+
+
 
 
 
@@ -34,17 +38,21 @@ MainApp mainApp;
 BatteryInfo batteryInfo;
 TimerApp timerApp;
 BlockGameApp blockGameApp;
+TempApp tempApp;
+RideStatsApp rideStats;
 
 void setup()
 {
   // Initialize all modules
+  display.init();
 
+  display.drawBootLogo();
   ledController.init();
   inputHandler.init();
   serialLinkDriver.init();
-  display.init();
-  
+  delay(200);
   // display.Displaycalibrate();
+  ledController.setLedsByCount(0);
   appManager.setApp(&menuApp);
 
   serialLinkDriver.getBatteryData();
