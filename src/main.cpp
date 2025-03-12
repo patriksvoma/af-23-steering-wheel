@@ -44,16 +44,24 @@ RideStatsApp rideStats;
 void setup()
 {
   // Initialize all modules
+  Serial.begin(9600);
+  delay(2000);
   display.init();
 
   display.drawBootLogo();
   ledController.init();
   inputHandler.init();
+    Serial.println("Setup something!");
+
   serialLinkDriver.init();
   delay(200);
   // display.Displaycalibrate();
   ledController.setLedsByCount(0);
   appManager.setApp(&menuApp);
+
+   
+
+    Serial.println("Setup finished!");
 
   serialLinkDriver.getBatteryData();
 

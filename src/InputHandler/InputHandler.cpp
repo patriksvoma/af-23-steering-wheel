@@ -84,6 +84,7 @@ void InputHandler::readButtons()
             { // Transition from UNPRESSED to PRESSED
                 buttons[i].state = BUTTON_PRESSED;
                 buttons[i].pressTime = currentTime;
+                Serial.println(i);
             }
             else if (currentTime - buttons[i].pressTime > HOLD_THRESHOLD)
             { // Holding
