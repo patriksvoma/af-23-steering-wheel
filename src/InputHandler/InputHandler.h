@@ -67,6 +67,7 @@ public:
 
     //Used by the interupt
     void handleEncoderRotation();
+    void update();
 
 
 private:

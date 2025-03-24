@@ -82,6 +82,7 @@ void loop()
    // Serial.println(inputHandler.getEncoderPosition());
     
     inputHandler.isButtonPressed(BOTTOM_RED_BUTTON);
+    inputHandler.update();
 
   }
 }

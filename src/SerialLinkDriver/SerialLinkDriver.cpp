@@ -16,6 +16,10 @@
 #define DASH_PACKET_TYPE 0x02
 #define HELLO_PACKET_TYPE 0x00
 #define SPEED_PACKET_TYPE 0x04
+#define MODE_PACKET_TYPE 0x05
+#define BREAK_PACKET_TYPE 0x07
+
+
 
 
 SerialLinkDriver::SerialLinkDriver() {}
@@ -241,7 +245,7 @@ void SerialLinkDriver::processPacket(uint8_t packetType, uint8_t *data, size_t d
         break;
         
     case DASH_PACKET_TYPE:
-        if (dataLength >= 6) 
+        if (dataLength >= 7) 
         {
             DEBUG_PRINT("Received dashboard data");
             
@@ -261,12 +265,16 @@ void SerialLinkDriver::processPacket(uint8_t packetType, uint8_t *data, size_t d
             // Status flags
             uint8_t statusByte = data[5];
 
+            uint8_t breakValue = data[6];
+
+
             dashboardInfo.speedMode = (statusByte >> 4) & 0x0F;
             dashboardInfo.rideMode = statusByte & 0x0F;
+            dashboardInfo.motorBreak = breakValue;
             
-            DEBUG_PRINTF("Dashboard: RPM=%d, Temp=%.2f, Speed=%d, Mode=%d:%d", 
+            DEBUG_PRINTF("Dashboard: RPM=%d, Temp=%.2f, Speed=%d, Mode=%d:%d, Break=%d", 
                 dashboardInfo.rpm, dashboardInfo.temperature,
-                dashboardInfo.battery, dashboardInfo.speedMode, dashboardInfo.rideMode);
+                dashboardInfo.battery, dashboardInfo.speedMode, dashboardInfo.rideMode,breakValue);
         }
         else
         {
@@ -284,6 +292,23 @@ void SerialLinkDriver::changeSpeedMode(u8_t speedMode){
     uint8_t data[1];
     data[0] = speedMode;
 sendPacket(SPEED_PACKET_TYPE,data,1);
+}
+
+void SerialLinkDriver::changeRideMode(u8_t rideMode){
+    uint8_t data[1];
+    data[0] = rideMode;
+sendPacket(MODE_PACKET_TYPE,data,1);
+}
+
+void SerialLinkDriver::changeBreak(bool plus){
+    u8_t data[1];
+    if(plus){
+        data[0] = 10;
+    }
+    else{
+        data[0] = 20;
+    }
+    sendPacket(BREAK_PACKET_TYPE,data,1);
 }
 
 void SerialLinkDriver::sendPacket(uint8_t packetType, const uint8_t *data, size_t length)

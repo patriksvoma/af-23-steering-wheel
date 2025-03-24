@@ -8,8 +8,24 @@
 #define PISO_LATCH 14
 
 #define HOLD_THRESHOLD 30
+#include "./SerialLinkDriver/SerialLinkDriver.h"
+#include "./Apps/Timer/TimerApp.h"
+#include "./Apps/MenuApp/MenuApp.h"
+
+#include "./AppManager/AppManager.h"
+
+
+
 
 extern InputHandler inputHandler;
+extern SerialLinkDriver serialLinkDriver;
+extern TimerApp timerApp;
+extern AppManager appManager;
+
+extern MenuApp menuApp;
+
+
+
 
 void encoderISR1() { inputHandler.handleEncoderRotation(); }
 
@@ -44,6 +60,51 @@ bool InputHandler::isButtonPressed(uint8_t buttonId)
         return buttons[buttonId].state == BUTTON_PRESSED || buttons[buttonId].state == BUTTON_HOLDING;
     }
     return false;
+}
+
+
+void InputHandler::update(){
+     if (inputHandler.getButtonState(RIGHT_BLUET_BUTTON) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeSpeedMode(2);
+    }
+    else if (inputHandler.getButtonState(RIGHT_BLUEM_BUTTON) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeSpeedMode(1);
+    }
+    else if (inputHandler.getButtonState(RIGHT_BLUEB_BUTTON) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeSpeedMode(0);
+    }
+
+
+     if (inputHandler.getButtonState(LEFT_WHITE_BUTTON) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeRideMode(0);
+    }
+    else if (inputHandler.getButtonState(LEFT_GREEN2_BUTTON) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeRideMode(1);
+    }
+    else if (inputHandler.getButtonState(LEFT_GREEN1_BUTTON) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeRideMode(2);
+    }
+
+    if(inputHandler.getButtonState(RIGHT_BLACKB_BUTTON)==BUTTON_PRESSED&&appManager.menuActive == false){
+        appManager.setApp(&menuApp);
+        appManager.menuActive = true;
+    }
+
+    if(inputHandler.getButtonState(MIDDLE_BLUE2_BUTTON)==BUTTON_PRESSED){
+        serialLinkDriver.changeBreak(false);
+    }
+    else if (inputHandler.getButtonState(MIDDLE_YELLOWT_BUTTON)==BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeBreak(true);
+        
+    }
+    
 }
 
 ButtonStateType InputHandler::getButtonState(uint8_t buttonId)

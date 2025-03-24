@@ -11,6 +11,7 @@ private:
 public:
   void setApp(App *app);
   void update();
+  bool menuActive;
 };
 
 #endif

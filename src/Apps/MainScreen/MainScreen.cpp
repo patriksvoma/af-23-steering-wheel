@@ -39,26 +39,15 @@ u32_t last_update = 0;
 
 void MainApp::update()
 {
-    if ((display.isRegionTouched({0, 0, 320, 240}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(LEFT_WHITE_BUTTON) == BUTTON_PRESSED)
+    if ((display.isRegionTouched({0, 0, 320, 240}) && display.getTouchState() == PRESSED))
     {
 
         appManager.setApp(&menuApp);
     }
 
-    if (inputHandler.getButtonState(RIGHT_BLUET_BUTTON) == BUTTON_PRESSED)
-    {
-        serialLinkDriver.changeSpeedMode(2);
-    }
-    else if (inputHandler.getButtonState(RIGHT_BLUEM_BUTTON) == BUTTON_PRESSED)
-    {
-        serialLinkDriver.changeSpeedMode(1);
-    }
-    else if (inputHandler.getButtonState(RIGHT_BLUEB_BUTTON) == BUTTON_PRESSED)
-    {
-        serialLinkDriver.changeSpeedMode(0);
-    }
+   
 
-    if(millis()-last_update>2000){
+    if(millis()-last_update>1000){
     serialLinkDriver.getDashboardData();
 last_update = millis();
     }
@@ -69,11 +58,11 @@ last_update = millis();
     // 3. Calculate m/s and km/h
     float speed_mps = wheel_rpm * (WHEEL_CIRCUMFERENCE_mm / 1000.0) / 60.0;
     float speed_kmph = speed_mps * 3.6;
-    drawScreen(timerApp.getLapTime(), "M"+(String(serialLinkDriver.dashboardInfo.speedMode+1)), 0, serialLinkDriver.dashboardInfo.rpm, speed_kmph, serialLinkDriver.dashboardInfo.temperature, serialLinkDriver.dashboardInfo.battery);
+    drawScreen(timerApp.getLapTime(), "M"+(String(serialLinkDriver.dashboardInfo.speedMode+1)), serialLinkDriver.dashboardInfo.rideMode, serialLinkDriver.dashboardInfo.rpm, speed_kmph, serialLinkDriver.dashboardInfo.temperature, serialLinkDriver.dashboardInfo.battery, serialLinkDriver.dashboardInfo.motorBreak);
     ledController.setLedsByCount(15 * (speed_kmph) / 50);
 }
 
-void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t speed_kmph, float b_tempeture, u16_t b_percentage)
+void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t speed_kmph, float b_tempeture, u16_t b_percentage, u8_t motorBrake)
 {
 
     display.sprite.fillRect(0, 0, 320, 240, TFT_BLACK);
@@ -86,7 +75,7 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
     display.sprite.drawFastHLine(0, 32, 320, TFT_WHITE);
 
     display.sprite.drawString(formatTime(timer), 8, 8);
-    u8_t lastXPosition = display.sprite.textWidth(formatTime(timer)) + 8;
+    u16_t lastXPosition = display.sprite.textWidth(formatTime(timer)) + 8;
     lastXPosition += 8;
     display.sprite.drawFastVLine(lastXPosition, 0, 32, TFT_WHITE);
 
@@ -109,12 +98,9 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
     display.sprite.drawString("D", lastXPosition, 8);
     display.sprite.setTextColor(TFT_WHITE);
 
-    if (mode == 1)
-    {
-        display.sprite.setTextColor(TFT_RED);
-    }
+   
     lastXPosition += 16;
-    if (mode == 2)
+    if (mode == 1)
     {
         display.sprite.setTextColor(TFT_RED);
     }
@@ -123,9 +109,20 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
 
     lastXPosition += 16;
 
+ if (mode == 2)
+    {
+        display.sprite.setTextColor(TFT_RED);
+    }
     display.sprite.drawString("R", lastXPosition, 8);
     lastXPosition += 20;
     display.sprite.drawFastVLine(lastXPosition, 0, 32, TFT_WHITE);
+
+    display.sprite.setTextColor(TFT_RED);
+    lastXPosition+=5;
+    for(int i =0; i<motorBrake;i++){
+        display.sprite.drawString("+", lastXPosition, 8);
+    lastXPosition += 12;
+    }
 
     // --- RPM ---
     display.sprite.setTextColor(TFT_YELLOW, TFT_BLACK);

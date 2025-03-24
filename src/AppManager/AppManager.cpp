@@ -2,6 +2,7 @@
 
 void AppManager::setApp(App *app)
 {
+  
   currentApp = app;
   currentApp->init();
 }

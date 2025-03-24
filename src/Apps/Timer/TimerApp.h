@@ -26,7 +26,10 @@ public:
   void init() override;
   void update() override;
 
+  void lap();
+
   u32_t getLapTime();
+
 };
 
 #endif

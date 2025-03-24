@@ -23,7 +23,7 @@ void Display::init()
 
     sprite.createSprite(320, 240);
 
-    tft.drawString("AF23KYSS", 85, 75, 4);
+
 
     Display::setBrightness(255);
 }

@@ -8,7 +8,7 @@
 class MainApp : public App
 {
 private:
-  void drawScreen(u64_t timer,String m,u16_t mode, u16_t rpm,u16_t speed_kmph, float b_tempeture, u16_t b_percentage);
+  void drawScreen(u64_t timer,String m,u16_t mode, u16_t rpm,u16_t speed_kmph, float b_tempeture, u16_t b_percentage, u8_t motorBrake);
 
 public:
   void init() override;

@@ -117,12 +117,15 @@ void MenuApp::drawPart(u16_t x, u16_t y, bool active, Part part)
         {
 
             appManager.setApp(part.app);
+            appManager.menuActive = false;
         }
     }
 
-    if (active && inputHandler.getButtonState(BOTTOM_RED_BUTTON) == BUTTON_PRESSED)
+    if (active && inputHandler.getButtonState(RIGHT_BLACKT_BUTTON) == BUTTON_PRESSED)
     {
         
         appManager.setApp(part.app);
+            appManager.menuActive = false;
+
     }
 }
