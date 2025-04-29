@@ -121,7 +121,7 @@ void MenuApp::drawPart(u16_t x, u16_t y, bool active, Part part)
         }
     }
 
-    if (active && inputHandler.getButtonState(RIGHT_BLACKT_BUTTON) == BUTTON_PRESSED)
+    if (active && (inputHandler.getButtonState(ENCODER_BUTTON) == BUTTON_PRESSED||inputHandler.getButtonState(RIGHT_BLACKT_BUTTON) == BUTTON_PRESSED))
     {
         
         appManager.setApp(part.app);

@@ -17,6 +17,57 @@ void TimerApp::init()
     
 }
 
+void TimerApp::lap(){
+    if (this->timerState == 1) // LAP
+    {
+        u32_t lapTime = millis() - this->lapStartTime;
+        this->previousLap = lapTime;
+        if (lapTime < this->bestLap)
+        {
+            this->bestLap = lapTime;
+        }
+        this->lapStartTime = millis();
+        lapCounter++;
+    }
+
+    if (this->timerState == 2) // RESET
+    {
+        this->timerState = 0;
+        this->startTime = 0;
+        this->elapsedTime = 0;
+        this->lapStartTime = 0;
+        this->lapElapsedTime = 0;
+
+        this->bestLap = 4294967295;
+        this->previousLap = 0;
+
+        this->lapCounter = 1;
+    }
+}
+
+void TimerApp::startStop(){
+    if (this->timerState == 0) // Start
+    {
+        this->timerState = 1;
+        this->startTime = millis();
+        this->lapStartTime = millis();
+    }
+    else if (this->timerState == 1) // Pause
+    {
+        this->elapsedTime = millis() - this->startTime;
+        this->lapElapsedTime = millis() - this->lapStartTime;
+
+        this->timerState = 2;
+    }
+    else if (this->timerState == 2) // Resume
+    {
+        this->startTime = millis() - this->elapsedTime;
+        this->lapStartTime = millis() - this->lapElapsedTime;
+
+        this->timerState = 1;
+    }
+}
+
 void TimerApp::update()
 {
 
@@ -32,26 +83,7 @@ void TimerApp::update()
         if (display.getTouchState() == PRESSED)
         {
 
-            if (this->timerState == 0) // Start
-            {
-                this->timerState = 1;
-                this->startTime = millis();
-                this->lapStartTime = millis();
-            }
-            else if (this->timerState == 1) // Pause
-            {
-                this->elapsedTime = millis() - this->startTime;
-                this->lapElapsedTime = millis() - this->lapStartTime;
-
-                this->timerState = 2;
-            }
-            else if (this->timerState == 2) // Resume
-            {
-                this->startTime = millis() - this->elapsedTime;
-                this->lapStartTime = millis() - this->lapElapsedTime;
-
-                this->timerState = 1;
-            }
+         startStop();
         }
     }
 
@@ -59,31 +91,7 @@ void TimerApp::update()
     {
         if (display.getTouchState() == PRESSED)
         {
-            if (this->timerState == 1) // LAP
-            {
-                u32_t lapTime = millis() - this->lapStartTime;
-                this->previousLap = lapTime;
-                if (lapTime < this->bestLap)
-                {
-                    this->bestLap = lapTime;
-                }
-                this->lapStartTime = millis();
-                lapCounter++;
-            }
-
-            if (this->timerState == 2) // RESET
-            {
-                this->timerState = 0;
-                this->startTime = 0;
-                this->elapsedTime = 0;
-                this->lapStartTime = 0;
-                this->lapElapsedTime = 0;
-
-                this->bestLap = 4294967295;
-                this->previousLap = 0;
-
-                this->lapCounter = 1;
-            }
+           lap();
         }
     }
 

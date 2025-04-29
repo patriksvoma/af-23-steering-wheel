@@ -119,7 +119,7 @@ void Display::Displaycalibrate()
     delay(10000);
 }
 
-void Display::drawBattery(u16_t x, u16_t y, u16_t id, u16_t percentage, float voltage, u16_t tempature)
+void Display::drawBattery(u16_t x, u16_t y, u16_t id, u16_t percentage, float voltage)
 {
 
     this->sprite.setTextDatum(TC_DATUM);
@@ -145,18 +145,14 @@ void Display::drawBattery(u16_t x, u16_t y, u16_t id, u16_t percentage, float vo
         this->sprite.fillRect(x + 2, y + 58 - c * 10, 16, 2, chunkTopColor);
     }
     this->sprite.setTextFont(0);
+    this->sprite.setTextSize(0);
 
-    this->sprite.drawString(String(percentage) + "%", x + 10, y + 73);
-    this->sprite.drawString(String(voltage, 1) + "V", x + 10, y + 83);
+    String v = String(voltage, 3);
+    this->sprite.drawString(v.substring(0,2), x + 10, y + 73);
+    this->sprite.drawString(v.substring(2) + "V", x + 10, y + 84);
 
-    int tempatureColor = 0x9f2a;
 
-    if (tempature > 40)
-    {
-        tempatureColor = TFT_RED;
-    }
-    this->sprite.setTextColor(tempatureColor);
 
-    this->sprite.drawString(String(tempature) + "C", x + 10, y + 93);
+  
     this->sprite.setTextColor(TFT_WHITE);
 }

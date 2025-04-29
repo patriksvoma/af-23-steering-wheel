@@ -27,6 +27,7 @@ public:
   void update() override;
 
   void lap();
+  void startStop();
 
   u32_t getLapTime();
 

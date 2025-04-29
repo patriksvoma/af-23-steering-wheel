@@ -91,6 +91,30 @@ void InputHandler::update(){
         serialLinkDriver.changeRideMode(2);
     }
 
+
+//Fact check correct buttons
+    if(inputHandler.getButtonState(MIDDLE_BLUE1_BUTTON)== BUTTON_PRESSED){//LEFT
+        serialLinkDriver.setLedMode(10);
+
+    }
+    else if (inputHandler.getButtonState(MIDDLE_YELLOWB_BUTTON)== BUTTON_PRESSED){//RIGHT
+        serialLinkDriver.setLedMode(20);
+
+    }
+    else if (inputHandler.getButtonState(BOTTOM_RED_BUTTON)== BUTTON_PRESSED){
+        serialLinkDriver.setLedMode(30);
+
+    }
+
+        if(inputHandler.getButtonState(BOTTOM_WHITE1_BUTTON)== BUTTON_PRESSED){//LEFT
+        timerApp.lap();
+
+    }
+    else if (inputHandler.getButtonState(BOTTOM_WHITE2_BUTTON)== BUTTON_PRESSED){//RIGHT
+        timerApp.startStop();
+
+    }
+
     if(inputHandler.getButtonState(RIGHT_BLACKB_BUTTON)==BUTTON_PRESSED&&appManager.menuActive == false){
         appManager.setApp(&menuApp);
         appManager.menuActive = true;

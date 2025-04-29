@@ -24,6 +24,9 @@
 #define RIGHT_BLACKT_BUTTON 13
 #define RIGHT_BLACKB_BUTTON 14
 
+#define ENCODER_BUTTON 15
+
+
 
 
 

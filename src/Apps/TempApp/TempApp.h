@@ -9,6 +9,7 @@ class TempApp : public App
 {
 private:
   void drawScreen();
+  uint16_t getTempColor(float temperature);
 
 public:
   void init() override;
