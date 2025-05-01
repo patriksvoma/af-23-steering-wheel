@@ -45,11 +45,10 @@ void MainApp::update()
         appManager.setApp(&menuApp);
     }
 
-   
-
-    if(millis()-last_update>1000){
-    serialLinkDriver.getDashboardData();
-last_update = millis();
+    if (millis() - last_update > 1000)
+    {
+        serialLinkDriver.getDashboardData();
+        last_update = millis();
     }
 
     float diff_rpm = (float)serialLinkDriver.dashboardInfo.rpm * BELT_GEAR_RATIO;
@@ -58,7 +57,7 @@ last_update = millis();
     // 3. Calculate m/s and km/h
     float speed_mps = wheel_rpm * (WHEEL_CIRCUMFERENCE_mm / 1000.0) / 60.0;
     float speed_kmph = speed_mps * 3.6;
-    drawScreen(timerApp.getLapTime(), "M"+(String(serialLinkDriver.dashboardInfo.speedMode+1)), serialLinkDriver.dashboardInfo.rideMode, serialLinkDriver.dashboardInfo.rpm, speed_kmph, serialLinkDriver.dashboardInfo.temperature, serialLinkDriver.dashboardInfo.battery, serialLinkDriver.dashboardInfo.motorBreak);
+    drawScreen(timerApp.getLapTime(), "M" + (String(serialLinkDriver.dashboardInfo.speedMode + 1)), serialLinkDriver.dashboardInfo.rideMode, serialLinkDriver.dashboardInfo.rpm, speed_kmph, serialLinkDriver.dashboardInfo.temperature, serialLinkDriver.dashboardInfo.battery, serialLinkDriver.dashboardInfo.motorBreak);
     ledController.setLedsByCount(15 * (speed_kmph) / 50);
 }
 
@@ -91,16 +90,15 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
 
     lastXPosition += 8;
     display.sprite.setTextColor(TFT_WHITE);
-    if (mode == 0)
+    if (mode == 1)
     {
         display.sprite.setTextColor(TFT_RED);
     }
     display.sprite.drawString("D", lastXPosition, 8);
     display.sprite.setTextColor(TFT_WHITE);
 
-   
     lastXPosition += 16;
-    if (mode == 1)
+    if (mode == 0)
     {
         display.sprite.setTextColor(TFT_RED);
     }
@@ -109,7 +107,7 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
 
     lastXPosition += 16;
 
- if (mode == 2)
+    if (mode == 2)
     {
         display.sprite.setTextColor(TFT_RED);
     }
@@ -118,10 +116,11 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
     display.sprite.drawFastVLine(lastXPosition, 0, 32, TFT_WHITE);
 
     display.sprite.setTextColor(TFT_RED);
-    lastXPosition+=5;
-    for(int i =0; i<motorBrake;i++){
+    lastXPosition += 5;
+    for (int i = 0; i < motorBrake; i++)
+    {
         display.sprite.drawString("+", lastXPosition, 8);
-    lastXPosition += 12;
+        lastXPosition += 12;
     }
 
     // --- RPM ---

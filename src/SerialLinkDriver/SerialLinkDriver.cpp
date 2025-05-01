@@ -27,7 +27,7 @@
 #define HELLO_PACKET_TYPE 0x00
 #define SPEED_PACKET_TYPE 0x04
 #define MODE_PACKET_TYPE 0x05
-#define BREAK_PACKET_TYPE 0x07
+#define BRAKE_PACKET_TYPE 0x07
 #define TEMP_PACKET_TYPE 0x08
 #define RIDE_STATS_PACKET_TYPE 0x09
 #define LED_SPOILER_PACKET_TYPE 0x10
@@ -472,18 +472,18 @@ void SerialLinkDriver::changeRideMode(u8_t rideMode)
     sendPacket(MODE_PACKET_TYPE, data, 1);
 }
 
-void SerialLinkDriver::changeBreak(bool plus)
+void SerialLinkDriver::changeBrake(bool plus)
 {
-    u8_t data[1];
+    uint8_t data[1];
     if (plus)
     {
-        data[0] = 10;
+        data[0] = 1;
     }
     else
     {
-        data[0] = 20;
+        data[0] = 2;
     }
-    sendPacket(BREAK_PACKET_TYPE, data, 1);
+    sendPacket(BRAKE_PACKET_TYPE, data, 1);
 }
 
 void SerialLinkDriver::sendPacket(uint8_t packetType, const uint8_t *data, size_t length)

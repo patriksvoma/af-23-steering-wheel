@@ -17,7 +17,7 @@ public:
         uint8_t battery;
         float temperature;
         uint8_t speedMode;
-        uint8_t rideMode =1;
+        uint8_t rideMode = 1;
         u8_t motorBreak=0;
     };
     struct BatteryData {
@@ -63,7 +63,7 @@ public:
     bool readPacket();
     void processPacket(uint8_t packetType, uint8_t *data, size_t dataLength);
     void sendPacket(uint8_t packetType, const uint8_t *data, size_t length);
-    void changeBreak(bool plus);
+    void changeBrake(bool plus);
     uint8_t calculateCRC(uint8_t *buffer, size_t length);
     void setLedMode(u8_t ledMode);
     bool waitForAck();

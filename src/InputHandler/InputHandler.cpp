@@ -14,18 +14,12 @@
 
 #include "./AppManager/AppManager.h"
 
-
-
-
 extern InputHandler inputHandler;
 extern SerialLinkDriver serialLinkDriver;
 extern TimerApp timerApp;
 extern AppManager appManager;
 
 extern MenuApp menuApp;
-
-
-
 
 void encoderISR1() { inputHandler.handleEncoderRotation(); }
 
@@ -53,7 +47,7 @@ void InputHandler::registerCallback(InputEventCallback callback)
 bool InputHandler::isButtonPressed(uint8_t buttonId)
 {
     readButtons();
-    //Serial.println(buttons.size());
+    // Serial.println(buttons.size());
 
     if (buttonId < buttons.size())
     { // Check if buttonId is valid
@@ -62,80 +56,83 @@ bool InputHandler::isButtonPressed(uint8_t buttonId)
     return false;
 }
 
-
-void InputHandler::update(){
-     if (inputHandler.getButtonState(RIGHT_BLUET_BUTTON) == BUTTON_PRESSED)
+void InputHandler::update()
+{
+    // Speed modes
+    if (inputHandler.getButtonState(BUTTON_SPEED_HIGH) == BUTTON_PRESSED)
     {
         serialLinkDriver.changeSpeedMode(2);
     }
-    else if (inputHandler.getButtonState(RIGHT_BLUEM_BUTTON) == BUTTON_PRESSED)
+    else if (inputHandler.getButtonState(BUTTON_SPEED_MEDIUM) == BUTTON_PRESSED)
     {
         serialLinkDriver.changeSpeedMode(1);
     }
-    else if (inputHandler.getButtonState(RIGHT_BLUEB_BUTTON) == BUTTON_PRESSED)
+    else if (inputHandler.getButtonState(BUTTON_SPEED_LOW) == BUTTON_PRESSED)
     {
         serialLinkDriver.changeSpeedMode(0);
     }
 
-
-     if (inputHandler.getButtonState(LEFT_WHITE_BUTTON) == BUTTON_PRESSED)
-    {
-        serialLinkDriver.changeRideMode(0);
-    }
-    else if (inputHandler.getButtonState(LEFT_GREEN2_BUTTON) == BUTTON_PRESSED)
+    // Ride modes
+    if (inputHandler.getButtonState(BUTTON_FORWARD) == BUTTON_PRESSED)
     {
         serialLinkDriver.changeRideMode(1);
     }
-    else if (inputHandler.getButtonState(LEFT_GREEN1_BUTTON) == BUTTON_PRESSED)
+    else if (inputHandler.getButtonState(BUTTON_NEUTRAL) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeRideMode(0);
+    }
+    else if (inputHandler.getButtonState(BUTTON_REVERSE) == BUTTON_PRESSED)
     {
         serialLinkDriver.changeRideMode(2);
     }
 
-
-//Fact check correct buttons
-    if(inputHandler.getButtonState(MIDDLE_BLUE1_BUTTON)== BUTTON_PRESSED){//LEFT
+    // Turn signals and hazards
+    if (inputHandler.getButtonState(BUTTON_TURN_LEFT) == BUTTON_PRESSED)
+    {
         serialLinkDriver.setLedMode(10);
-
     }
-    else if (inputHandler.getButtonState(MIDDLE_YELLOWB_BUTTON)== BUTTON_PRESSED){//RIGHT
+    else if (inputHandler.getButtonState(BUTTON_TURN_RIGHT) == BUTTON_PRESSED)
+    {
         serialLinkDriver.setLedMode(20);
-
     }
-    else if (inputHandler.getButtonState(BOTTOM_RED_BUTTON)== BUTTON_PRESSED){
+    else if (inputHandler.getButtonState(BUTTON_HAZARDS) == BUTTON_PRESSED)
+    {
         serialLinkDriver.setLedMode(30);
-
     }
 
-        if(inputHandler.getButtonState(BOTTOM_WHITE1_BUTTON)== BUTTON_PRESSED){//LEFT
+    // Timer controls
+    if (inputHandler.getButtonState(BUTTON_LAP) == BUTTON_PRESSED)
+    {
         timerApp.lap();
-
     }
-    else if (inputHandler.getButtonState(BOTTOM_WHITE2_BUTTON)== BUTTON_PRESSED){//RIGHT
+    else if (inputHandler.getButtonState(BUTTON_TIMER) == BUTTON_PRESSED)
+    {
         timerApp.startStop();
-
     }
 
-    if(inputHandler.getButtonState(RIGHT_BLACKB_BUTTON)==BUTTON_PRESSED&&appManager.menuActive == false){
+    // Menu
+    if (inputHandler.getButtonState(BUTTON_SPEED_MENU) == BUTTON_PRESSED && appManager.menuActive == false)
+    {
         appManager.setApp(&menuApp);
         appManager.menuActive = true;
     }
 
-    if(inputHandler.getButtonState(MIDDLE_BLUE2_BUTTON)==BUTTON_PRESSED){
-        serialLinkDriver.changeBreak(false);
-    }
-    else if (inputHandler.getButtonState(MIDDLE_YELLOWT_BUTTON)==BUTTON_PRESSED)
+    // Motor brake controls
+    if (inputHandler.getButtonState(BUTTON_BRAKE_DECREASE) == BUTTON_PRESSED)
     {
-        serialLinkDriver.changeBreak(true);
-        
+        serialLinkDriver.changeBrake(false);
     }
-    
+    else if (inputHandler.getButtonState(BUTTON_BRAKE_INCREASE) == BUTTON_PRESSED)
+    {
+        serialLinkDriver.changeBrake(true);
+    }
 }
 
 ButtonStateType InputHandler::getButtonState(uint8_t buttonId)
 {
 
     readButtons();
-    //Serial.println(buttons.size());
+    // Serial.println(buttons.size());
 
     if (buttonId < buttons.size())
     { // Check if buttonId is valid
