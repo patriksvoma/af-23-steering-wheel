@@ -21,14 +21,6 @@ extern LEDController ledController;
 extern TimerApp timerApp;
 
 extern MenuApp menuApp;
-// CHANGE TO CONFIGURE THE CALCULATIONS
-const float DISTANCE_UPDATE_INTERVAL_s = 1; // Number of seconds needed to pass before the distance driven variable is updated
-const int HALL_PULSES_PER_ROTATION = 4;     // Number of pulses detected by all hall sensors on one rotation of the motor
-const float BELT_GEAR_RATIO = 0.5;          // Gear ratio of the motor belt - motor rotations : diff rotations
-const float DIFF_GEAR_RATIO = 0.25;         // Gear ratio of the differential - diff rotations : wheel rotations
-const int WHEEL_DIAMETER_mm = 500;          // Diameter of the back wheels in milimeters
-// DO NOT CHANGE
-const float WHEEL_CIRCUMFERENCE_mm = WHEEL_DIAMETER_mm * PI; // Circumference of the back wheels in milimetres
 
 String formatTime(uint64_t milliseconds);
 

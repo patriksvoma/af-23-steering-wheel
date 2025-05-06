@@ -6,6 +6,8 @@
 #include "./Apps/MenuApp/MenuApp.h"
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 
+#define BATTERYDATA_UPDATE_DELAY 200
+
 extern Display display;
 extern InputHandler inputHandler;
 extern AppManager appManager;
@@ -27,7 +29,7 @@ void BatteryInfo::update()
         appManager.setApp(&menuApp);
     }
 
-    if (millis() - lastBatteryDataUpdate > 1000)
+    if (millis() - lastBatteryDataUpdate > BATTERYDATA_UPDATE_DELAY)
     {
         serialLinkDriver.getBatteryData();
         lastBatteryDataUpdate = millis();

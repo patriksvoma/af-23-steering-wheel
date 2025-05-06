@@ -12,6 +12,8 @@
 
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 
+#define RIDESTATS_UPDATE_DELAY 200
+
 extern SerialLinkDriver serialLinkDriver;
 extern Display display;
 extern InputHandler inputHandler;
@@ -35,7 +37,7 @@ void RideStatsApp::update()
 {
     float accel_times[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
-    if(millis()-lastRideStatsDataUpdate>1000)
+    if(millis()-lastRideStatsDataUpdate>RIDESTATS_UPDATE_DELAY)
     {
         // ??? Probably request ride stats
         serialLinkDriver.sendPacket(0x09,nullptr,0);

@@ -13,6 +13,8 @@
 
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 
+#define TEMPERATUREDATA_UPDATE_DELAY 200
+
 extern SerialLinkDriver serialLinkDriver;
 extern Display display;
 extern InputHandler inputHandler;
@@ -31,7 +33,7 @@ void TempApp::init()
 
 void TempApp::update()
 {
-    if (millis() - lastTemperatureDataUpdate > 100)
+    if (millis() - lastTemperatureDataUpdate > TEMPERATUREDATA_UPDATE_DELAY)
     {
         serialLinkDriver.getTempData();
         lastTemperatureDataUpdate = millis();

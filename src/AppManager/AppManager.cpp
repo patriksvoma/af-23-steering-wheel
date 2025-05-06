@@ -4,6 +4,8 @@
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 #include "./LEDController/LEDController.h"
 
+#define DASHBOARDINFO_UPDATE_DELAY 100
+
 extern SerialLinkDriver serialLinkDriver;
 extern LEDController ledController;
 
@@ -20,7 +22,7 @@ void AppManager::update()
   if (currentApp)
   {
     // Update the dashboard data if necessary
-    if (millis() - lastDashboardDataUpdate > 1000)
+    if (millis() - lastDashboardDataUpdate > DASHBOARDINFO_UPDATE_DELAY)
     {
       serialLinkDriver.getDashboardData();
       lastDashboardDataUpdate = millis();
