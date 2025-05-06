@@ -23,42 +23,28 @@ extern TimerApp timerApp;
 extern MenuApp menuApp;
 
 const float DISTANCE_UPDATE_INTERVAL_s = 1; // Number of seconds needed to pass before the distance driven variable is updated
-const int HALL_PULSES_PER_ROTATION = 4;     // Number of pulses detected by all hall sensors on one rotation of the motor
-const float BELT_GEAR_RATIO = 0.5;          // Gear ratio of the motor belt - motor rotations : diff rotations
-const float DIFF_GEAR_RATIO = 0.25;         // Gear ratio of the differential - diff rotations : wheel rotations
-const int WHEEL_DIAMETER_mm = 500;          // Diameter of the back wheels in milimeters
-// DO NOT CHANGE
-const float WHEEL_CIRCUMFERENCE_mm = WHEEL_DIAMETER_mm * PI; 
+
+uint32_t lastRideStatsDataUpdate;
 
 void RideStatsApp::init()
 {
     serialLinkDriver.sendPacket(0x09,nullptr,0);
 }
-u32_t last_update_ride = 0;
 
 void RideStatsApp::update()
 {
-    
-
     float accel_times[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
-       
-
-    if(millis()-last_update_ride>1000){
+    if(millis()-lastRideStatsDataUpdate>1000)
+    {
+        // ??? Probably request ride stats
         serialLinkDriver.sendPacket(0x09,nullptr,0);
-        last_update_ride = millis();
-        }
-    
-        float diff_rpm = (float)serialLinkDriver.rideStatsData.max_rpm * BELT_GEAR_RATIO;
-        // 2. Convert RPM from the differential to the wheel axes
-        float wheel_rpm = (float)diff_rpm * DIFF_GEAR_RATIO;
-        // 3. Calculate m/s and km/h
-        float speed_mps = wheel_rpm * (WHEEL_CIRCUMFERENCE_mm / 1000.0) / 60.0;
-        float speed_kmph = speed_mps * 3.6;
+        lastRideStatsDataUpdate = millis();
+    }
 
-    drawStats(serialLinkDriver.rideStatsData.trip_distance_km, serialLinkDriver.rideStatsData.total_distance_km, serialLinkDriver.rideStatsData.max_rpm, speed_kmph, serialLinkDriver.rideStatsData.best_accel_times);
-Serial.print(serialLinkDriver.rideStatsData.trip_distance_km);
-
+    // TODO: max_speed_kmph is not sent in the rideStatsData
+    drawStats(serialLinkDriver.rideStatsData.trip_distance_km, serialLinkDriver.rideStatsData.total_distance_km, serialLinkDriver.rideStatsData.max_rpm, 0, serialLinkDriver.rideStatsData.best_accel_times);
+    Serial.print(serialLinkDriver.rideStatsData.trip_distance_km);
 }
 
 void RideStatsApp::drawScreen()

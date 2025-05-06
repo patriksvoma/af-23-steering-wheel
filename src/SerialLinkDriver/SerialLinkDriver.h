@@ -14,11 +14,13 @@ public:
     // Dashboard info structure
     struct DashboardInfo {
         uint16_t rpm;
-        uint8_t battery;
-        float temperature;
+        float speedMps;
+        float speedKmph;
+        float motorControllerTemperature;
+        uint8_t batteryPercentage;
         uint8_t speedMode;
         uint8_t rideMode;
-        u8_t motorBrake=0;
+        u8_t motorBrakeLevel;
     };
     struct BatteryData {
         uint16_t cellVoltages[16];
@@ -38,8 +40,7 @@ public:
         float controlUnit;
         float motor;
     };
-
-     struct RideStatsData {
+    struct RideStatsData {
         float trip_distance_km;      // Trip distance in kilometers
         float total_distance_km;     // Total distance in kilometers
         uint16_t max_rpm;            // Maximum RPM recorded

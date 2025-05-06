@@ -333,7 +333,7 @@ void SerialLinkDriver::processPacket(uint8_t packetType, uint8_t *data, size_t d
         break;
 
     case DASH_PACKET_TYPE:
-        if (dataLength >= 7)
+        if (dataLength >= 15)
         {
             DEBUG_PRINT("Received dashboard data");
 
@@ -341,25 +341,32 @@ void SerialLinkDriver::processPacket(uint8_t packetType, uint8_t *data, size_t d
             // RPM (2 bytes, big endian)
             dashboardInfo.rpm = static_cast<uint16_t>(data[0]) << 8 | data[1];
 
-            // Temperature
-            u16_t temp = static_cast<uint16_t>(data[2]) << 8 | data[3];
-            dashboardInfo.temperature = float(temp) / 100.0;
+            // Parse speed in meters per second (float - 4 bytes)
+            memcpy(&dashboardInfo.speedMps, &data[2], sizeof(float));
 
-            // Speed
-            dashboardInfo.battery = data[4];
+            // Parse speed in kilometers per hour (float - 4 bytes)
+            memcpy(&dashboardInfo.speedKmph, &data[6], sizeof(float));
+
+            // Temperature
+            u16_t temp = static_cast<uint16_t>(data[10]) << 8 | data[11];
+            dashboardInfo.motorControllerTemperature = float(temp) / 100.0;
+
+            // Battery percentage
+            dashboardInfo.batteryPercentage = data[12];
 
             // Status flags
-            uint8_t statusByte = data[5];
+            uint8_t statusByte = data[13];
 
-            uint8_t breakValue = data[6];
+            // Motor brake level
+            uint8_t brakeValue = data[14];
 
             dashboardInfo.speedMode = (statusByte >> 4) & 0x0F;
             dashboardInfo.rideMode = statusByte & 0x0F;
-            dashboardInfo.motorBrake = breakValue;
+            dashboardInfo.motorBrakeLevel = brakeValue;
 
             DEBUG_PRINTF("Dashboard: RPM=%d, Temp=%.2f, Speed=%d, Mode=%d:%d, Break=%d",
-                         dashboardInfo.rpm, dashboardInfo.temperature,
-                         dashboardInfo.battery, dashboardInfo.speedMode, dashboardInfo.rideMode, breakValue);
+                         dashboardInfo.rpm, dashboardInfo.motorControllerTemperature,
+                         dashboardInfo.batteryPercentage, dashboardInfo.speedMode, dashboardInfo.rideMode, brakeValue);
         }
         else
         {

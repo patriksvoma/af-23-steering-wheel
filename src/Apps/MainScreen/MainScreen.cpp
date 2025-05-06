@@ -44,8 +44,7 @@ void MainApp::update()
         appManager.setApp(&menuApp);
     }
 
-    // TODO: Fix static speed
-    drawScreen(timerApp.getLapTime(), "M" + (String(serialLinkDriver.dashboardInfo.speedMode + 1)), serialLinkDriver.dashboardInfo.rideMode, serialLinkDriver.dashboardInfo.rpm, 10, serialLinkDriver.dashboardInfo.temperature, serialLinkDriver.dashboardInfo.battery, serialLinkDriver.dashboardInfo.motorBrake);
+    drawScreen(timerApp.getLapTime(), "M" + (String(serialLinkDriver.dashboardInfo.speedMode + 1)), serialLinkDriver.dashboardInfo.rideMode, serialLinkDriver.dashboardInfo.rpm, serialLinkDriver.dashboardInfo.speedKmph, serialLinkDriver.dashboardInfo.motorControllerTemperature, serialLinkDriver.dashboardInfo.batteryPercentage, serialLinkDriver.dashboardInfo.motorBrakeLevel);
 }
 
 void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t speed_kmph, float b_tempeture, u16_t b_percentage, u8_t motorBrake)
