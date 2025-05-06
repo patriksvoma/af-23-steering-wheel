@@ -13,26 +13,26 @@ extern SerialLinkDriver serialLinkDriver;
 
 extern MenuApp menuApp;
 
+uint32_t lastBatteryDataUpdate;
+
 void BatteryInfo::init()
 {
     serialLinkDriver.getBatteryData();
 }
-u32_t last_update_bat = 0;
 
 void BatteryInfo::update()
 {
     if ((display.isRegionTouched({0, 0, 320, 240}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(LEFT_WHITE_BUTTON) == BUTTON_PRESSED)
     {
-
         appManager.setApp(&menuApp);
     }
-   
 
-    if(millis()-last_update_bat>1000){
-        serialLinkDriver.getDashboardData();
-    last_update_bat = millis();
-        }
-    
+    if (millis() - lastBatteryDataUpdate > 1000)
+    {
+        serialLinkDriver.getBatteryData();
+        lastBatteryDataUpdate = millis();
+    }
+
     drawScreen();
 }
 
@@ -85,7 +85,7 @@ void BatteryInfo::drawScreen()
                             serialLinkDriver.batteryData.cellVoltages[batteryIndex] / 1000.f); // Voltage
         batteryIndex++;
     }
-    //78 98
+    // 78 98
     display.sprite.drawRect(-2, 140, 78, 98, 0x667c);
     for (uint8_t i = 0; i < 2; i++)
     {

@@ -355,7 +355,7 @@ void SerialLinkDriver::processPacket(uint8_t packetType, uint8_t *data, size_t d
 
             dashboardInfo.speedMode = (statusByte >> 4) & 0x0F;
             dashboardInfo.rideMode = statusByte & 0x0F;
-            dashboardInfo.motorBreak = breakValue;
+            dashboardInfo.motorBrake = breakValue;
 
             DEBUG_PRINTF("Dashboard: RPM=%d, Temp=%.2f, Speed=%d, Mode=%d:%d, Break=%d",
                          dashboardInfo.rpm, dashboardInfo.temperature,

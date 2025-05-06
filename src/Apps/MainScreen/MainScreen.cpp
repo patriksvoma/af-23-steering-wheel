@@ -29,36 +29,23 @@ const float DIFF_GEAR_RATIO = 0.25;         // Gear ratio of the differential - 
 const int WHEEL_DIAMETER_mm = 500;          // Diameter of the back wheels in milimeters
 // DO NOT CHANGE
 const float WHEEL_CIRCUMFERENCE_mm = WHEEL_DIAMETER_mm * PI; // Circumference of the back wheels in milimetres
+
 String formatTime(uint64_t milliseconds);
+
 void MainApp::init()
 {
-    serialLinkDriver.getDashboardData();
+    
 }
-
-u32_t last_update = 0;
 
 void MainApp::update()
 {
     if ((display.isRegionTouched({0, 0, 320, 240}) && display.getTouchState() == PRESSED))
     {
-
         appManager.setApp(&menuApp);
     }
 
-    if (millis() - last_update > 1000)
-    {
-        serialLinkDriver.getDashboardData();
-        last_update = millis();
-    }
-
-    float diff_rpm = (float)serialLinkDriver.dashboardInfo.rpm * BELT_GEAR_RATIO;
-    // 2. Convert RPM from the differential to the wheel axes
-    float wheel_rpm = (float)diff_rpm * DIFF_GEAR_RATIO;
-    // 3. Calculate m/s and km/h
-    float speed_mps = wheel_rpm * (WHEEL_CIRCUMFERENCE_mm / 1000.0) / 60.0;
-    float speed_kmph = speed_mps * 3.6;
-    drawScreen(timerApp.getLapTime(), "M" + (String(serialLinkDriver.dashboardInfo.speedMode + 1)), serialLinkDriver.dashboardInfo.rideMode, serialLinkDriver.dashboardInfo.rpm, speed_kmph, serialLinkDriver.dashboardInfo.temperature, serialLinkDriver.dashboardInfo.battery, serialLinkDriver.dashboardInfo.motorBreak);
-    ledController.setLedsByCount(15 * (speed_kmph) / 50);
+    // TODO: Fix static speed
+    drawScreen(timerApp.getLapTime(), "M" + (String(serialLinkDriver.dashboardInfo.speedMode + 1)), serialLinkDriver.dashboardInfo.rideMode, serialLinkDriver.dashboardInfo.rpm, 10, serialLinkDriver.dashboardInfo.temperature, serialLinkDriver.dashboardInfo.battery, serialLinkDriver.dashboardInfo.motorBrake);
 }
 
 void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t speed_kmph, float b_tempeture, u16_t b_percentage, u8_t motorBrake)

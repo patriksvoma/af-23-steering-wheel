@@ -20,31 +20,28 @@ extern AppManager appManager;
 extern LEDController ledController;
 
 extern TimerApp timerApp;
-
 extern MenuApp menuApp;
+
+uint32_t lastBatteryDataUpdate;
 
 void TempApp::init()
 {
     serialLinkDriver.getTempData();
 }
-u32_t last_update_temp = 0;
 
 void TempApp::update()
 {
-       
-
-    if(millis()-last_update_temp>100){
+    if (millis() - lastBatteryDataUpdate > 100)
+    {
         serialLinkDriver.getTempData();
-    last_update_temp = millis();
-        }
-    
+        lastBatteryDataUpdate = millis();
+    }
 
     drawScreen();
 }
 
 void TempApp::drawScreen()
 {
-
     display.sprite.fillRect(0, 0, 320, 240, TFT_BLACK);
     display.sprite.setTextFont(2);
     display.sprite.pushImage((320 - FORMULA_WIDTH) / 2, (240 - FORMULA_HEIGHT) / 2, FORMULA_WIDTH, FORMULA_HEIGHT, Formula);
@@ -52,18 +49,18 @@ void TempApp::drawScreen()
     display.sprite.setTextSize(1);
     // Battery 1
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.battery1));
-    display.sprite.drawString(String(serialLinkDriver.tempData.battery1/10.f) + " `C", 24, 54);
+    display.sprite.drawString(String(serialLinkDriver.tempData.battery1 / 10.f) + " `C", 24, 54);
 
     // battery 2
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.battery2));
-    display.sprite.drawString(String(serialLinkDriver.tempData.battery2/10.f) + " `C", 24, 190);
+    display.sprite.drawString(String(serialLinkDriver.tempData.battery2 / 10.f) + " `C", 24, 190);
 
     // outside
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.outside));
     display.sprite.drawString(String(serialLinkDriver.tempData.outside) + " `C", 214, 29);
     // bms
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.bms));
-    display.sprite.drawString(String(serialLinkDriver.tempData.bms/10.f) + " `C", 214, 65);
+    display.sprite.drawString(String(serialLinkDriver.tempData.bms / 10.f) + " `C", 214, 65);
 
     // brake
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.brake));
@@ -83,6 +80,7 @@ void TempApp::drawScreen()
 
     display.sprite.pushSprite(0, 0);
 }
+
 // Function to get temperature color that changes from green (30°C) to red (70°C)
 uint16_t TempApp::getTempColor(float temperature)
 {

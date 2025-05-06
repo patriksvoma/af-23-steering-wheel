@@ -17,8 +17,8 @@ public:
         uint8_t battery;
         float temperature;
         uint8_t speedMode;
-        uint8_t rideMode = 1;
-        u8_t motorBreak=0;
+        uint8_t rideMode;
+        u8_t motorBrake=0;
     };
     struct BatteryData {
         uint16_t cellVoltages[16];
@@ -32,7 +32,7 @@ public:
         u16_t battery1;
         u16_t battery2;
         float outside;
-        u16_t  bms;
+        u16_t bms;
         float brake;
         float motorController;
         float controlUnit;
