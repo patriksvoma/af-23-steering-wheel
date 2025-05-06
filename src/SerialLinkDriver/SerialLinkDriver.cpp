@@ -32,7 +32,6 @@
 #define RIDE_STATS_PACKET_TYPE 0x09
 #define LED_SPOILER_PACKET_TYPE 0x10
 
-
 SerialLinkDriver::SerialLinkDriver() {}
 
 void SerialLinkDriver::init()
@@ -373,44 +372,43 @@ void SerialLinkDriver::processPacket(uint8_t packetType, uint8_t *data, size_t d
             DEBUG_PRINTF("Dashboard data too short: %d bytes", dataLength);
         }
         break;
-        case RIDE_STATS_PACKET_TYPE:
+    case RIDE_STATS_PACKET_TYPE:
         if (dataLength >= 36)
         { // Full ride stats data is 36 bytes
             DEBUG_PRINT("Received ride stats data");
-    
-             
+
             int offset = 0;
-    
+
             // Unpack trip distance (4 bytes) and convert from meters to kilometers
             memcpy(&rideStatsData.trip_distance_km, &data[offset], sizeof(float));
             offset += sizeof(float);
-    
+
             // Unpack total distance (4 bytes) and convert from meters to kilometers
             memcpy(&rideStatsData.total_distance_km, &data[offset], sizeof(float));
             offset += sizeof(float);
-    
+
             // Unpack max RPM (4 bytes)
             rideStatsData.max_rpm = (data[offset] << 24) | (data[offset + 1] << 16) |
-                                (data[offset + 2] << 8) | data[offset + 3];
+                                    (data[offset + 2] << 8) | data[offset + 3];
             offset += 4;
-    
+
             // Unpack max acceleration (4 bytes)
             memcpy(&rideStatsData.max_acceleration, &data[offset], sizeof(float));
             offset += sizeof(float);
-    
+
             // Unpack best acceleration times (5 x 4 bytes)
             for (int i = 0; i < 5; i++)
             {
                 memcpy(&rideStatsData.best_accel_times[i], &data[offset], sizeof(float));
                 offset += sizeof(float);
             }
-    
+
             // Print debug info with corrected units
             DEBUG_PRINTF("Trip Distance: %.2f km", rideStatsData.trip_distance_km);
             DEBUG_PRINTF("Total Distance: %.2f km", rideStatsData.total_distance_km);
             DEBUG_PRINTF("Max RPM: %d", rideStatsData.max_rpm);
             DEBUG_PRINTF("Max Acceleration: %.2f m/s²", rideStatsData.max_acceleration);
-    
+
             for (int i = 0; i < 5; i++)
             {
                 if (rideStatsData.best_accel_times[i] > 0)
@@ -465,11 +463,11 @@ void SerialLinkDriver::changeSpeedMode(u8_t speedMode)
     sendPacket(SPEED_PACKET_TYPE, data, 1);
 }
 
-void SerialLinkDriver::setLedMode(u8_t ledMode){
+void SerialLinkDriver::setLedMode(u8_t ledMode)
+{
     uint8_t data[1];
     data[0] = ledMode;
     sendPacket(LED_SPOILER_PACKET_TYPE, data, 1);
-
 }
 
 void SerialLinkDriver::changeRideMode(u8_t rideMode)

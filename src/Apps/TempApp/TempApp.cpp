@@ -49,34 +49,36 @@ void TempApp::drawScreen()
     display.sprite.pushImage((320 - FORMULA_WIDTH) / 2, (240 - FORMULA_HEIGHT) / 2, FORMULA_WIDTH, FORMULA_HEIGHT, Formula);
 
     display.sprite.setTextSize(1);
-    // Battery 1
+
+    // Battery NTC 1
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.battery1));
     display.sprite.drawString(String(serialLinkDriver.tempData.battery1 / 10.f) + " `C", 24, 54);
 
-    // battery 2
+    // Battery NTC 2
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.battery2));
     display.sprite.drawString(String(serialLinkDriver.tempData.battery2 / 10.f) + " `C", 24, 190);
 
-    // outside
+    // Outside temp
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.outside));
     display.sprite.drawString(String(serialLinkDriver.tempData.outside) + " `C", 214, 29);
-    // bms
+
+    // BMS temp
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.bms));
     display.sprite.drawString(String(serialLinkDriver.tempData.bms / 10.f) + " `C", 214, 65);
 
-    // brake
+    // Brake temp
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.brake));
     display.sprite.drawString(String(serialLinkDriver.tempData.brake) + " `C", 214, 102);
 
-    // Motor controller
+    // Motor controller temp
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.motorController));
     display.sprite.drawString(String(serialLinkDriver.tempData.motorController) + " `C", 214, 142);
 
-    // Control unit
+    // Control unit temp
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.controlUnit));
     display.sprite.drawString(String(serialLinkDriver.tempData.controlUnit) + " `C", 214, 180);
 
-    // motor
+    // Motor casing temp
     display.sprite.setTextColor(getTempColor(serialLinkDriver.tempData.motor));
     display.sprite.drawString(String(serialLinkDriver.tempData.motor) + " `C", 214, 219);
 

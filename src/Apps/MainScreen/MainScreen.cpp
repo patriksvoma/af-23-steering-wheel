@@ -26,7 +26,6 @@ String formatTime(uint64_t milliseconds);
 
 void MainApp::init()
 {
-    
 }
 
 void MainApp::update()
@@ -41,7 +40,6 @@ void MainApp::update()
 
 void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t speed_kmph, float b_tempeture, u16_t b_percentage, u8_t motorBrake)
 {
-
     display.sprite.fillRect(0, 0, 320, 240, TFT_BLACK);
     display.sprite.setTextFont(0);
 
@@ -145,7 +143,6 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
 
 String formatTime(uint64_t milliseconds)
 {
-
     uint64_t minutes = milliseconds / 60000;
     milliseconds %= 60000;
     uint64_t seconds = milliseconds / 1000;

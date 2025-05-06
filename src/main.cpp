@@ -5,7 +5,6 @@
 #include "SerialLinkDriver/SerialLinkDriver.h"
 #include <TFT_eSPI.h>
 
-
 #include "Apps/app.h"
 #include "Apps/MenuApp/MenuApp.h"
 #include "Apps/MainScreen/MainScreen.h"
@@ -14,10 +13,6 @@
 #include "Apps/BlockGame/BlockGame.h"
 #include "Apps/TempApp/TempApp.h"
 #include "Apps/RideStats/RideStats.h"
-
-
-
-
 
 // Cooperative task scheduler
 // Round-Robin Scheduler
@@ -51,7 +46,7 @@ void setup()
   display.drawBootLogo();
   ledController.init();
   inputHandler.init();
-    Serial.println("Setup something!");
+  Serial.println("Setup something!");
 
   serialLinkDriver.init();
   delay(200);
@@ -59,28 +54,24 @@ void setup()
   ledController.setLedsByCount(0);
   appManager.setApp(&mainApp);
 
-   
-
-    Serial.println("Setup finished!");
+  Serial.println("Setup finished!");
 
   serialLinkDriver.getBatteryData();
-
-
 }
 
 unsigned long lastUpdateTime = 0;
 void loop()
-{ // TODO! moves drives to different core like input and data trasfer and the apps would run on other core
+{
+  // TODO! move drives to different core like input and data trasfer and the apps would run on other core
   unsigned long currentTime = millis();
   if (currentTime - lastUpdateTime >= 50)
   {
-   
+
     display.update();
     appManager.update();
     serialLinkDriver.update();
     lastUpdateTime = currentTime;
-    
-    inputHandler.update();
 
+    inputHandler.update();
   }
 }

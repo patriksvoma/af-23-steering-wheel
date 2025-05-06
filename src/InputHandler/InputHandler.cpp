@@ -8,6 +8,7 @@
 #define PISO_LATCH 14
 
 #define HOLD_THRESHOLD 30
+
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 #include "./Apps/Timer/TimerApp.h"
 #include "./Apps/MenuApp/MenuApp.h"
@@ -25,7 +26,6 @@ void encoderISR1() { inputHandler.handleEncoderRotation(); }
 
 void InputHandler::init()
 {
-
     pinMode(PISO_DATA, INPUT);
     pinMode(PISO_CLOCK, OUTPUT);
     pinMode(PISO_LATCH, OUTPUT);
@@ -130,7 +130,6 @@ void InputHandler::update()
 
 ButtonStateType InputHandler::getButtonState(uint8_t buttonId)
 {
-
     readButtons();
     // Serial.println(buttons.size());
 
@@ -148,8 +147,7 @@ int InputHandler::getEncoderPosition()
 
 void InputHandler::readButtons()
 {
-
-    int bitCount = 15;
+    int bitCount = 16;
 
     digitalWrite(PISO_LATCH, LOW);
     digitalWrite(PISO_LATCH, HIGH);

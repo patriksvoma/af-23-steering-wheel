@@ -3,13 +3,13 @@
 
 #include <Arduino.h>
 
-
-class LEDController {
+class LEDController
+{
 public:
-  void init();                          
-  void setLeds(uint16_t ledMask);   
-                      
-  void setLedsByCount(uint8_t count); 
+  void init();
+  void setLeds(uint16_t ledMask);
+
+  void setLedsByCount(uint8_t count);
 };
 
 #endif

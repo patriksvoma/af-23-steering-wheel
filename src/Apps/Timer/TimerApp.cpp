@@ -14,10 +14,10 @@ String formatTime(u32_t milliseconds);
 
 void TimerApp::init()
 {
-    
 }
 
-void TimerApp::lap(){
+void TimerApp::lap()
+{
     if (this->timerState == 1) // LAP
     {
         u32_t lapTime = millis() - this->lapStartTime;
@@ -45,7 +45,8 @@ void TimerApp::lap(){
     }
 }
 
-void TimerApp::startStop(){
+void TimerApp::startStop()
+{
     if (this->timerState == 0) // Start
     {
         this->timerState = 1;
@@ -81,7 +82,7 @@ void TimerApp::update()
         if (display.getTouchState() == PRESSED)
         {
 
-         startStop();
+            startStop();
         }
     }
 
@@ -89,21 +90,21 @@ void TimerApp::update()
     {
         if (display.getTouchState() == PRESSED)
         {
-           lap();
+            lap();
         }
     }
 
     drawScreen();
 }
 
-u32_t TimerApp::getLapTime(){
-   
-
+u32_t TimerApp::getLapTime()
+{
     if (startTime != 0)
     {
-       
-       return( millis() - this->lapStartTime);
+
+        return (millis() - this->lapStartTime);
     }
+
     return 0;
 }
 
@@ -123,8 +124,8 @@ void TimerApp::drawScreen()
     }
 
     display.sprite.fillRect(0, 0, 320, 240, TFT_BLACK);
-    // Header
 
+    // Header
     display.sprite.setTextColor(TFT_WHITE);
     display.sprite.setTextDatum(TC_DATUM);
     display.sprite.drawString("LAP: " + String(this->lapCounter), 160, 8);

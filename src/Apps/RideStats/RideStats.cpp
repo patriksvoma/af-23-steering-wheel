@@ -30,17 +30,17 @@ uint32_t lastRideStatsDataUpdate;
 
 void RideStatsApp::init()
 {
-    serialLinkDriver.sendPacket(0x09,nullptr,0);
+    serialLinkDriver.sendPacket(0x09, nullptr, 0);
 }
 
 void RideStatsApp::update()
 {
     float accel_times[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
-    if(millis()-lastRideStatsDataUpdate>RIDESTATS_UPDATE_DELAY)
+    if (millis() - lastRideStatsDataUpdate > RIDESTATS_UPDATE_DELAY)
     {
         // ??? Probably request ride stats
-        serialLinkDriver.sendPacket(0x09,nullptr,0);
+        serialLinkDriver.sendPacket(0x09, nullptr, 0);
         lastRideStatsDataUpdate = millis();
     }
 
@@ -51,7 +51,6 @@ void RideStatsApp::update()
 
 void RideStatsApp::drawScreen()
 {
-
     display.sprite.fillRect(0, 0, 320, 240, TFT_BLACK);
 
     display.sprite.pushSprite(0, 0);
@@ -115,7 +114,7 @@ void RideStatsApp::drawStats(float distance_driven_trip_m, float distance_driven
     int leftX = 10;
     int rightX = 160;
     int startY = 100;
-    int rowSpacing = 14; 
+    int rowSpacing = 14;
 
     // First column (0-5 to 0-25)
     for (int i = 0; i < 5; i++)
@@ -127,16 +126,18 @@ void RideStatsApp::drawStats(float distance_driven_trip_m, float distance_driven
         display.sprite.drawString(String(accel_times[i]) + " s", leftX + 90, startY + i * rowSpacing);
     }
 
- /*   // Second column (0-30 to 0-50)
-    for (int i = 5; i < 10; i++)
-    {
-        int speed = (i + 1) * 5;
-        display.sprite.setTextColor(TFT_YELLOW);
-        display.sprite.drawString("0-" + String(speed) + " km/h:", rightX, startY + (i - 5) * rowSpacing);
-        display.sprite.setTextColor(TFT_WHITE);
-        display.sprite.drawString(String(accel_times[i]) + " s", rightX + 90, startY + (i - 5) * rowSpacing);
-    }
-*/
+    // No idea why this is commented out
+
+    /*   // Second column (0-30 to 0-50)
+       for (int i = 5; i < 10; i++)
+       {
+           int speed = (i + 1) * 5;
+           display.sprite.setTextColor(TFT_YELLOW);
+           display.sprite.drawString("0-" + String(speed) + " km/h:", rightX, startY + (i - 5) * rowSpacing);
+           display.sprite.setTextColor(TFT_WHITE);
+           display.sprite.drawString(String(accel_times[i]) + " s", rightX + 90, startY + (i - 5) * rowSpacing);
+       }
+   */
     // Push to display
     display.sprite.pushSprite(0, 0);
 }

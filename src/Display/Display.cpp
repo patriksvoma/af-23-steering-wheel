@@ -2,7 +2,6 @@
 #include <TFT_eSPI.h>
 #include <images/logo1.h>
 
-
 void Display::init()
 {
     tft.init();
@@ -22,8 +21,6 @@ void Display::init()
     sprite.setColorDepth(16);
 
     sprite.createSprite(320, 240);
-
-
 
     Display::setBrightness(255);
 }
@@ -52,28 +49,26 @@ void Display::update()
         this->touch_y = -1;
     }
     TouchState state = getTouchState();
-    
+
     switch (state)
     {
     case PRESSED:
-       // Serial.println("PRESSED");
+        // Serial.println("PRESSED");
         break;
     case HOLDING:
-        //Serial.println("HOLDING");
+        // Serial.println("HOLDING");
         break;
     case UNPRESSED:
-       // Serial.println("UNPRESSED");
+        // Serial.println("UNPRESSED");
         break;
     }
-
-
 }
 void Display::drawBootLogo()
-    {
-        sprite.fillSprite(TFT_BLACK);
-        sprite.pushImage((320 - LOGO_WIDTH) / 2, (240 - LOGO_HEIGHT) / 2, LOGO_WIDTH, LOGO_HEIGHT, Logo);
-        sprite.pushSprite(0, 0);
-    }
+{
+    sprite.fillSprite(TFT_BLACK);
+    sprite.pushImage((320 - LOGO_WIDTH) / 2, (240 - LOGO_HEIGHT) / 2, LOGO_WIDTH, LOGO_HEIGHT, Logo);
+    sprite.pushSprite(0, 0);
+}
 
 TouchState Display::getTouchState()
 {
@@ -121,7 +116,6 @@ void Display::Displaycalibrate()
 
 void Display::drawBattery(u16_t x, u16_t y, u16_t id, u16_t percentage, float voltage)
 {
-
     this->sprite.setTextDatum(TC_DATUM);
 
     this->sprite.drawString(String(id), x + 11, y);
@@ -148,11 +142,8 @@ void Display::drawBattery(u16_t x, u16_t y, u16_t id, u16_t percentage, float vo
     this->sprite.setTextSize(0);
 
     String v = String(voltage, 3);
-    this->sprite.drawString(v.substring(0,2), x + 10, y + 73);
+    this->sprite.drawString(v.substring(0, 2), x + 10, y + 73);
     this->sprite.drawString(v.substring(2) + "V", x + 10, y + 84);
 
-
-
-  
     this->sprite.setTextColor(TFT_WHITE);
 }

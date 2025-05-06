@@ -13,7 +13,6 @@ extern MenuApp menuApp;
 
 void BlockGameApp::init()
 {
-
     for (int y = 0; y < 20; y++)
     {
         for (int x = 0; x < 10; x++)
@@ -21,6 +20,7 @@ void BlockGameApp::init()
             placed[y][x] = 10;
         }
     }
+
     current = GetPiece(1);
 
     encoderPos = inputHandler.getEncoderPosition();
@@ -240,121 +240,17 @@ void BlockGameApp::update()
         }
         score += 2 * diffnum;
     }
-    /*
-        if (1)
-        {
 
-
-            if (input.joyUp)
-            {
-                Piece temp(current);
-                temp.RotateRight();
-
-                bool can = true;
-                for (int blocks = 0; blocks < 4; blocks++)
-                {
-                    if (temp.x[blocks] > 9 || temp.x[blocks] < 0)
-                    {
-                        blocks = 40;
-                        can = false;
-                    }
-                    else if (temp.y[blocks] < 0)
-                    {
-                        blocks = 40;
-                        can = false;
-                    }
-                    else if (placed[temp.y[blocks]][temp.x[blocks]] != 10)
-                    {
-                        blocks = 40;
-                        can = false;
-                    }
-                }
-                if (can)
-                {
-                    current.RotateRight();
-                }
-            }
-            if (input.joyDown)
-            {
-                current.PushDown();
-                oldTime += 200;
-                score += 1;
-                for (int blocks = 0; blocks < 4; blocks++)
-                {
-                    if (current.y[blocks] + 1 > 19)
-                    {
-                        MoveToPlaced();
-
-                        blocks = 40;
-                    }
-                    else if (placed[current.y[blocks] + 1][current.x[blocks]] != 10)
-                    {
-                        MoveToPlaced();
-
-                        blocks = 40;
-                    }
-                }
-            }
-            if (input.joyMid)
-            {
-                bool can = true;
-                int diffnum = 0;
-                while (can)
-                {
-
-                    for (int blocks = 0; blocks < 4; blocks++)
-                    {
-                        if (current.y[blocks] + 1 > 19)
-                        {
-                            can = false;
-
-                            blocks = 40;
-                        }
-                        else if (placed[current.y[blocks] + 1][current.x[blocks]] != 10)
-                        {
-                            can = false;
-
-                            blocks = 40;
-                        }
-                    }
-                    if (can)
-                    {
-                        current.PushDown();
-                        diffnum++;
-                    }
-
-                    for (int blocks = 0; blocks < 4; blocks++)
-                    {
-                        if (current.y[blocks] + 1 > 19)
-                        {
-                            MoveToPlaced();
-                            can = false;
-
-                            blocks = 40;
-                        }
-                        else if (placed[current.y[blocks] + 1][current.x[blocks]] != 10)
-                        {
-                            MoveToPlaced();
-                            can = false;
-
-                            blocks = 40;
-                        }
-                    }
-                }
-                score += 2 * diffnum;
-            }
-        }
-    */
     drawScreen();
 }
 
 void BlockGameApp::MoveToPlaced()
 {
-
     for (int i = 0; i < 4; i++)
     {
         placed[current.y[i]][current.x[i]] = current.shape;
     }
+
     srand(to_ms_since_boot(get_absolute_time()));
     int shape = rand() % 7;
     current = GetPiece(shape);
@@ -389,6 +285,7 @@ void BlockGameApp::MoveToPlaced()
             {
                 placed[0][lx] = 10;
             }
+
             //+Score;
             y--;
             clearedLines++;
@@ -411,6 +308,7 @@ void BlockGameApp::MoveToPlaced()
     {
         score += 800 * level;
     }
+
     lines += clearedLines;
     level = 1 + lines / 10;
 
@@ -431,7 +329,6 @@ void BlockGameApp::GameOver()
 
 void BlockGameApp::drawScreen()
 {
-
     display.sprite.fillRect(0, 0, 320, 240, TFT_BLACK);
     display.sprite.drawRect(0, 0, 122, 240, TFT_YELLOW);
 
@@ -466,7 +363,6 @@ void BlockGameApp::drawScreen()
 
 Piece BlockGameApp::GetPiece(int type)
 {
-
     Piece piece = Piece();
 
     piece.shape = type;
@@ -601,5 +497,6 @@ int BlockGameApp::GetPieceColor(int type)
         return (TFT_BLACK);
         break;
     }
+
     return 0;
 }

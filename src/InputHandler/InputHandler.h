@@ -12,7 +12,6 @@
 #define BUTTON_TURN_LEFT 6
 #define BUTTON_BRAKE_DECREASE 7
 
-
 #define BUTTON_BRAKE_INCREASE 8
 #define BUTTON_TURN_RIGHT 9
 
@@ -20,87 +19,82 @@
 #define BUTTON_SPEED_MEDIUM 11
 #define BUTTON_SPEED_LOW 12
 
-
 #define BUTTON_BACK 13
 #define BUTTON_MENU 14
 
 #define BUTTON_ENCODER 15
 
-
-
-
-
-
 #include <Arduino.h>
 
-#include <Rotary.h>  
-#include <vector>   
-#include <functional> 
+#include <Rotary.h>
+#include <vector>
+#include <functional>
 
-//Various input types
-enum InputEventType{
+// Various input types
+enum InputEventType
+{
     BUTTON_PRESS,
     BUTTON_RELEASE,
     ROTATE_CW,
     ROTATE_CCW
 };
 
-enum ButtonStateType { BUTTON_UNPRESSED, BUTTON_PRESSED, BUTTON_HOLDING };
-
-//Input event structure
-struct InputEvent {
-    InputEventType type;
-    uint8_t inputId; //ID of input source | In later versions will be replaced with named enum 
+enum ButtonStateType
+{
+    BUTTON_UNPRESSED,
+    BUTTON_PRESSED,
+    BUTTON_HOLDING
 };
 
-//Defition for event callback
+// Input event structure
+struct InputEvent
+{
+    InputEventType type;
+    uint8_t inputId; // ID of input source | In later versions will be replaced with named enum
+};
+
+// Defition for event callback
 typedef std::function<void(InputEvent)> InputEventCallback;
 
-
-class InputHandler {
+class InputHandler
+{
 public:
-  void init();                          
+    void init();
 
-            
-  void registerCallback(InputEventCallback callback);
-  bool isButtonPressed(uint8_t buttonId);
-  ButtonStateType getButtonState(uint8_t buttonId);
-  int getEncoderPosition();
+    void registerCallback(InputEventCallback callback);
+    bool isButtonPressed(uint8_t buttonId);
+    ButtonStateType getButtonState(uint8_t buttonId);
+    int getEncoderPosition();
 
-
-    //Used by the interupt
+    // Used by the interupt
     void handleEncoderRotation();
     void update();
 
-
 private:
-    struct ButtonState {
+    struct ButtonState
+    {
         ButtonStateType state = BUTTON_UNPRESSED;
         uint32_t pressTime = 0;
-        bool isPressed =false; 
+        bool isPressed = false;
     };
 
     // Internal state for each encoder
-    struct EncoderState {
-        int position;    
-        Rotary* rotary; 
-    EncoderState() : position(0), rotary(nullptr) {}
- 
+    struct EncoderState
+    {
+        int position;
+        Rotary *rotary;
+        EncoderState() : position(0), rotary(nullptr) {}
     };
 
-        // Internal helper for handling button state changes
+    // Internal helper for handling button state changes
     void handleButtonChange(uint8_t buttonId, bool pressed);
 
     void readButtons();
-    
-    
 
-    //List of states
-    std::vector<ButtonState> buttons;  
-    EncoderState encoder; 
+    // List of states
+    std::vector<ButtonState> buttons;
+    EncoderState encoder;
     std::vector<InputEventCallback> callbacks;
-    
-
 };
 
 #endif

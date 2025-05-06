@@ -40,7 +40,6 @@ void BatteryInfo::update()
 
 void BatteryInfo::drawScreen()
 {
-
     display.sprite.fillRect(0, 0, 320, 240, TFT_BLACK);
     display.sprite.setTextFont(0);
     display.sprite.setTextSize(2);
@@ -87,6 +86,7 @@ void BatteryInfo::drawScreen()
                             serialLinkDriver.batteryData.cellVoltages[batteryIndex] / 1000.f); // Voltage
         batteryIndex++;
     }
+
     // 78 98
     display.sprite.drawRect(-2, 140, 78, 98, 0x667c);
     for (uint8_t i = 0; i < 2; i++)
@@ -107,6 +107,7 @@ void BatteryInfo::drawScreen()
                             serialLinkDriver.batteryData.cellVoltages[batteryIndex] / 1000.f); // Voltage
         batteryIndex++;
     }
+
     display.sprite.drawRect(204, 140, 108, 98, 0x667c);
     for (uint8_t i = 0; i < 3; i++)
     {
@@ -116,35 +117,6 @@ void BatteryInfo::drawScreen()
                             serialLinkDriver.batteryData.cellVoltages[batteryIndex] / 1000.f); // Voltage
         batteryIndex++;
     }
-    /*
-        // Top left
-        display.sprite.drawRect(8, 8, 148, 110, 0x667c);
-
-
-        // Top center
-        display.sprite.drawRect(164, 8, 70, 110, 0x667c);
-        for (uint8_t i = 0; i < 2; i++)
-        {
-            uint8_t cellIndex = batteryIndex * 3;
-            display.drawBattery(169 + 39 * i, 14, batteryIndex + 1,
-                                serialLinkDriver.batteryData[cellIndex],             // Voltage
-                                serialLinkDriver.batteryData[cellIndex + 1] / 10.0f, // Temperature
-                                serialLinkDriver.batteryData[cellIndex + 2]);        // Status
-            batteryIndex++;
-        }
-
-        // Top right
-        display.sprite.drawRect(242, 8, 70, 110, 0x667c);
-        for (uint8_t i = 0; i < 2; i++)
-        {
-            uint8_t cellIndex = batteryIndex * 3;
-            display.drawBattery(247 + 39 * i, 14, batteryIndex + 1,
-                                serialLinkDriver.batteryData[cellIndex],             // Voltage
-                                serialLinkDriver.batteryData[cellIndex + 1] / 10.0f, // Temperature
-                                serialLinkDriver.batteryData[cellIndex + 2]);        // Status
-            batteryIndex++;
-        }
-            */
 
     display.sprite.pushSprite(0, 0);
 }
