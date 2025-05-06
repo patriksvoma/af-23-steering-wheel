@@ -57,7 +57,7 @@ void setup()
   delay(200);
   // display.Displaycalibrate();
   ledController.setLedsByCount(0);
-  appManager.setApp(&menuApp);
+  appManager.setApp(&mainApp);
 
    
 
@@ -79,9 +79,7 @@ void loop()
     appManager.update();
     serialLinkDriver.update();
     lastUpdateTime = currentTime;
-   // Serial.println(inputHandler.getEncoderPosition());
     
-    inputHandler.isButtonPressed(BOTTOM_RED_BUTTON);
     inputHandler.update();
 
   }
