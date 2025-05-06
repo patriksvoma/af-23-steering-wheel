@@ -2,8 +2,10 @@
 
 #include <Arduino.h>
 #include "./SerialLinkDriver/SerialLinkDriver.h"
+#include "./LEDController/LEDController.h"
 
 extern SerialLinkDriver serialLinkDriver;
+extern LEDController ledController;
 
 uint32_t lastDashboardDataUpdate;
 
@@ -24,8 +26,7 @@ void AppManager::update()
       lastDashboardDataUpdate = millis();
 
       // Update the LEDs
-      
-      //ledController.setLedsByCount(15 * (speed_kmph) / 50);
+      ledController.setLedsByCount(15 * (serialLinkDriver.dashboardInfo.speedKmph) / 50);
     }
 
     currentApp->update();
