@@ -70,9 +70,7 @@ void TimerApp::startStop(){
 
 void TimerApp::update()
 {
-
-    
-    if ((display.isRegionTouched({0, 0, 60, 40}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(LEFT_WHITE_BUTTON) == BUTTON_PRESSED)
+    if ((display.isRegionTouched({0, 0, 60, 40}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BUTTON_MENU) == BUTTON_PRESSED)
     {
 
         appManager.setApp(&menuApp);

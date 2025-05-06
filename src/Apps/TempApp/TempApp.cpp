@@ -22,7 +22,7 @@ extern LEDController ledController;
 extern TimerApp timerApp;
 extern MenuApp menuApp;
 
-uint32_t lastBatteryDataUpdate;
+uint32_t lastTemperatureDataUpdate;
 
 void TempApp::init()
 {
@@ -31,10 +31,10 @@ void TempApp::init()
 
 void TempApp::update()
 {
-    if (millis() - lastBatteryDataUpdate > 100)
+    if (millis() - lastTemperatureDataUpdate > 100)
     {
         serialLinkDriver.getTempData();
-        lastBatteryDataUpdate = millis();
+        lastTemperatureDataUpdate = millis();
     }
 
     drawScreen();

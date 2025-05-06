@@ -111,7 +111,7 @@ void InputHandler::update()
     }
 
     // Menu
-    if (inputHandler.getButtonState(BUTTON_SPEED_MENU) == BUTTON_PRESSED && appManager.menuActive == false)
+    if (inputHandler.getButtonState(BUTTON_MENU) == BUTTON_PRESSED && appManager.menuActive == false)
     {
         appManager.setApp(&menuApp);
         appManager.menuActive = true;

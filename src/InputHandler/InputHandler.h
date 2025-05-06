@@ -21,8 +21,8 @@
 #define BUTTON_SPEED_LOW 12
 
 
-#define BUTTON_SPEED_BACK 13
-#define BUTTON_SPEED_MENU 14
+#define BUTTON_BACK 13
+#define BUTTON_MENU 14
 
 #define BUTTON_ENCODER 15
 

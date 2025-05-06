@@ -30,9 +30,8 @@ void BlockGameApp::init()
 
 void BlockGameApp::update()
 {
-    if ((display.isRegionTouched({0, 0, 60, 40}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(LEFT_WHITE_BUTTON) == BUTTON_PRESSED)
+    if ((display.isRegionTouched({0, 0, 60, 40}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BUTTON_MENU) == BUTTON_PRESSED)
     {
-
         appManager.setApp(&menuApp);
     }
 
@@ -113,7 +112,7 @@ void BlockGameApp::update()
         }
     }
 
-    if ((display.isRegionTouched({0, 60, 120, 200}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BOTTOM_WHITE2_BUTTON) == BUTTON_PRESSED) // LEFT
+    if ((display.isRegionTouched({0, 60, 120, 200}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BUTTON_LAP) == BUTTON_PRESSED) // LEFT
     {
 
         bool can = true;
@@ -137,7 +136,7 @@ void BlockGameApp::update()
         }
     }
 
-    if ((display.isRegionTouched({200, 60, 120, 200}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BOTTOM_WHITE1_BUTTON) == BUTTON_PRESSED) // RIGHT
+    if ((display.isRegionTouched({200, 60, 120, 200}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BUTTON_TIMER) == BUTTON_PRESSED) // RIGHT
     {
 
         bool can = true;
@@ -161,7 +160,7 @@ void BlockGameApp::update()
         }
     }
 
-    if ((display.isRegionTouched({120, 0, 80, 120}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(LEFT_GREEN1_BUTTON) == BUTTON_PRESSED) // ROTATE
+    if ((display.isRegionTouched({120, 0, 80, 120}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BUTTON_BACK) == BUTTON_PRESSED) // ROTATE
     {
 
         Piece temp(current);
@@ -192,7 +191,7 @@ void BlockGameApp::update()
         }
     }
 
-    if ((display.isRegionTouched({120, 120, 80, 200}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BOTTOM_RED_BUTTON) == BUTTON_PRESSED) // FALLDOWN
+    if ((display.isRegionTouched({120, 120, 80, 200}) && display.getTouchState() == PRESSED) || inputHandler.getButtonState(BUTTON_ENCODER) == BUTTON_PRESSED) // FALLDOWN
     {
 
         bool can = true;
