@@ -139,6 +139,13 @@ void MainApp::drawScreen(u64_t timer, String m, u16_t mode, u16_t rpm, u16_t spe
     display.sprite.drawString(String(b_tempeture) + "°C", 35, 180);
 
     display.sprite.pushSprite(0, 0);
+
+    // TODO: Remove after testing the encoder input
+    if (inputHandler.getButtonState(BUTTON_ENCODER) == BUTTON_PRESSED)
+    {
+        appManager.setApp(&menuApp);
+        appManager.menuActive = true;
+    }
 }
 
 String formatTime(uint64_t milliseconds)

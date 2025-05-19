@@ -117,6 +117,13 @@ void InputHandler::update()
         appManager.menuActive = true;
     }
 
+    // Main screen
+    if (inputHandler.getButtonState(BUTTON_BACK) == BUTTON_PRESSED)
+    {
+        appManager.setApp(&mainApp);
+        appManager.menuActive = false;
+    }
+
     // Motor brake controls
     if (inputHandler.getButtonState(BUTTON_BRAKE_DECREASE) == BUTTON_PRESSED)
     {

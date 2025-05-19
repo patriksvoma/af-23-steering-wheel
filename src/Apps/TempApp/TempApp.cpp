@@ -13,7 +13,7 @@
 
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 
-#define TEMPERATUREDATA_UPDATE_DELAY 200
+#define TEMPERATUREDATA_UPDATE_DELAY 250
 
 extern SerialLinkDriver serialLinkDriver;
 extern Display display;

@@ -4,7 +4,7 @@
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 #include "./LEDController/LEDController.h"
 
-#define DASHBOARDINFO_UPDATE_DELAY 100
+#define DASHBOARDINFO_UPDATE_DELAY 250
 
 extern SerialLinkDriver serialLinkDriver;
 extern LEDController ledController;

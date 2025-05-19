@@ -6,7 +6,7 @@
 #include "./Apps/MenuApp/MenuApp.h"
 #include "./SerialLinkDriver/SerialLinkDriver.h"
 
-#define BATTERYDATA_UPDATE_DELAY 200
+#define BATTERYDATA_UPDATE_DELAY 250
 
 extern Display display;
 extern InputHandler inputHandler;
