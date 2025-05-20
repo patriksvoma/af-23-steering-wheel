@@ -1,3 +1,10 @@
+/*
+    Menu app which allows the driver to launch other apps
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "MenuApp.h"
 
 #include "./Display/Display.h"

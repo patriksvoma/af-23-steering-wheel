@@ -1,3 +1,10 @@
+/*
+    App showing temperatures of diferent parts of the vehicle on the screen
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #ifndef TEMP_APP_H
 #define TEMP_APP_H
 
@@ -8,12 +15,12 @@
 class TempApp : public App
 {
 private:
-  void drawScreen();
-  uint16_t getTempColor(float temperature);
+    void drawScreen();
+    uint16_t getTempColor(float temperature);
 
 public:
-  void init() override;
-  void update() override;
+    void init() override;
+    void update() override;
 };
 
 #endif

@@ -1,3 +1,10 @@
+/*
+    Simple block game for the steering wheel
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #ifndef BLOCKGAME_APP_H
 #define BLOCKGAME_APP_H
 

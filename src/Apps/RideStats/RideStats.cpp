@@ -1,3 +1,10 @@
+/*
+    App showing ride statistics like total and trip distance, max speed and acceleration
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "RideStats.h"
 
 #include "./Display/Display.h"

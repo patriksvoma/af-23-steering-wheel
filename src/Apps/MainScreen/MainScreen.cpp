@@ -1,3 +1,10 @@
+/*
+    Main steering wheel screen (Dashboard)
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "MainScreen.h"
 
 #include "./Display/Display.h"

@@ -1,3 +1,10 @@
+/*
+    App for measuring timed runs with support for lap counting
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "TimerApp.h"
 
 #include "./Display/Display.h"
@@ -14,6 +21,7 @@ String formatTime(u32_t milliseconds);
 
 void TimerApp::init()
 {
+    
 }
 
 void TimerApp::lap()

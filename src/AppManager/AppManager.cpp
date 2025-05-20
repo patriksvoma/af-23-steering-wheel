@@ -1,3 +1,10 @@
+/*
+    Steering wheel app manager
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "AppManager.h"
 
 #include <Arduino.h>
@@ -13,24 +20,24 @@ uint32_t lastDashboardDataUpdate;
 
 void AppManager::setApp(App *app)
 {
-  currentApp = app;
-  currentApp->init();
+    currentApp = app;
+    currentApp->init();
 }
 
 void AppManager::update()
 {
-  if (currentApp)
-  {
-    // Update the dashboard data if necessary
-    if (millis() - lastDashboardDataUpdate > DASHBOARDINFO_UPDATE_DELAY)
+    if (currentApp)
     {
-      serialLinkDriver.getDashboardData();
-      lastDashboardDataUpdate = millis();
+        // Update the dashboard data if necessary
+        if (millis() - lastDashboardDataUpdate > DASHBOARDINFO_UPDATE_DELAY)
+        {
+            serialLinkDriver.getDashboardData();
+            lastDashboardDataUpdate = millis();
 
-      // Update the LEDs
-      ledController.setLedsByCount(15 * (serialLinkDriver.dashboardInfo.speedKmph) / 50);
+            // Update the LEDs
+            ledController.setLedsByCount(15 * (serialLinkDriver.dashboardInfo.speedKmph) / 50);
+        }
+
+        currentApp->update();
     }
-
-    currentApp->update();
-  }
 }

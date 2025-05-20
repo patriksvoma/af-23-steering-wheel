@@ -1,3 +1,10 @@
+/*
+    Simple block game for the steering wheel
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "BlockGame.h"
 
 #include "./Display/Display.h"

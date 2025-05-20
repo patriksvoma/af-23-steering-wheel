@@ -1,3 +1,11 @@
+/*
+    Module for handling user input (buttons and rotary encoder)
+
+    Authors:
+    Jakub Aldorf
+    Patrik Švoma
+*/
+
 #include "InputHandler.h"
 
 #define ENCODER_A 28

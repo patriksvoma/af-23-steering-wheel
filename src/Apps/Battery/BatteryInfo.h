@@ -1,3 +1,10 @@
+/*
+    App showing battery information
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #ifndef BATTERY_APP_H
 #define BATTERY_APP_H
 
@@ -8,11 +15,11 @@
 class BatteryInfo : public App
 {
 private:
-  void drawScreen();
+    void drawScreen();
 
 public:
-  void init() override;
-  void update() override;
+    void init() override;
+    void update() override;
 };
 
 #endif

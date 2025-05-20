@@ -1,3 +1,11 @@
+/*
+    Speed indicator LED control module
+    LEDs are controller by 2 SIPO shift registers
+
+    Authors:
+    Patrik Švoma
+*/
+
 #include "LEDController.h"
 
 #define SIPO_DATA 6

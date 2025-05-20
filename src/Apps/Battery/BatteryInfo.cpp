@@ -1,3 +1,10 @@
+/*
+    App showing battery information
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "BatteryInfo.h"
 
 #include "./Display/Display.h"

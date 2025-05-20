@@ -1,3 +1,11 @@
+/*
+    Module for handling user input (buttons and rotary encoder)
+
+    Authors:
+    Jakub Aldorf
+    Patrik Švoma
+*/
+
 #ifndef INPUTHANDLER_H
 #define INPUTHANDLER_H
 

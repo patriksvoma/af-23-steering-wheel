@@ -1,3 +1,10 @@
+/*
+    Main steering wheel program
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "LEDController/LEDController.h"
 #include "InputHandler/InputHandler.h"
 #include "Display/Display.h"
@@ -38,40 +45,40 @@ RideStatsApp rideStats;
 
 void setup()
 {
-  // Initialize all modules
-  Serial.begin(9600);
-  delay(2000);
-  display.init();
+    // Initialize all modules
+    Serial.begin(9600);
+    delay(2000);
+    display.init();
 
-  display.drawBootLogo();
-  ledController.init();
-  inputHandler.init();
-  Serial.println("Setup something!");
+    display.drawBootLogo();
+    ledController.init();
+    inputHandler.init();
+    Serial.println("Setup something!");
 
-  serialLinkDriver.init();
-  delay(200);
-  // display.Displaycalibrate();
-  ledController.setLedsByCount(0);
-  appManager.setApp(&mainApp);
+    serialLinkDriver.init();
+    delay(200);
+    // display.Displaycalibrate();
+    ledController.setLedsByCount(0);
+    appManager.setApp(&mainApp);
 
-  Serial.println("Setup finished!");
+    Serial.println("Setup finished!");
 
-  serialLinkDriver.getBatteryData();
+    serialLinkDriver.getBatteryData();
 }
 
 unsigned long lastUpdateTime = 0;
 void loop()
 {
-  // TODO! move drives to different core like input and data trasfer and the apps would run on other core
-  unsigned long currentTime = millis();
-  if (currentTime - lastUpdateTime >= 50)
-  {
+    // TODO! move drives to different core like input and data trasfer and the apps would run on other core
+    unsigned long currentTime = millis();
+    if (currentTime - lastUpdateTime >= 50)
+    {
 
-    display.update();
-    appManager.update();
-    serialLinkDriver.update();
-    lastUpdateTime = currentTime;
+        display.update();
+        appManager.update();
+        serialLinkDriver.update();
+        lastUpdateTime = currentTime;
 
-    inputHandler.update();
-  }
+        inputHandler.update();
+    }
 }

@@ -1,3 +1,10 @@
+/*
+    App showing temperatures of diferent parts of the vehicle on the screen
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #include "TempApp.h"
 
 #include "./Display/Display.h"

@@ -1,3 +1,11 @@
+/*
+    Custom TFT_eSPI library wrapper
+
+    Authors:
+    Patrik Švoma
+    Jakub Aldorf
+*/
+
 #include "Display.h"
 #include <TFT_eSPI.h>
 #include <images/logo1.h>

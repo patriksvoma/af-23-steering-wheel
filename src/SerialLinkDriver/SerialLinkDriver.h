@@ -1,3 +1,10 @@
+/*
+    Module for communicating between the steering wheel and the control unit via UART
+
+    Authors:
+    Jakub Aldorf
+*/
+
 #ifndef SERIAL_LINK_DRIVER_H
 #define SERIAL_LINK_DRIVER_H
 
